@@ -1,0 +1,818 @@
+{
+  "generated_at": "2026-12-05T20:14:01+00:00",
+  "database_url": "sqlite:///C:/Users/36315/Documents/deepseek-harness/default-workspace/deliveries/clawhunt-2606/var/evidence.db",
+  "acs": {
+    "AC4_未复核确认": {
+      "request": {
+        "POST": "/api/sai/visits/09dd2e7d-0eab-45ef-9620-a5afdcfd2a64/minutes/5f61bf60-88d5-4a57-ac38-8b024b939981/writeback",
+        "body": {
+          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "code": "REVIEW_REQUIRED",
+          "message": "未完成复核确认，不能写回",
+          "detail": {
+            "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
+            "required_level": "L1",
+            "approval_status": null,
+            "approver_id": null,
+            "preview_owner": "sales-001"
+          }
+        }
+      },
+      "crm_requests_after_gate": {
+        "count": 0,
+        "requests": []
+      }
+    },
+    "AC1_幂等": {
+      "confirm": {
+        "status": 200,
+        "body": {
+          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
+          "task_id": "5f61bf60-88d5-4a57-ac38-8b024b939981",
+          "level": "L1",
+          "status": "approved",
+          "approver_id": "sales-001",
+          "decided_at": "2026-12-05T20:14:02.009761+00:00"
+        }
+      },
+      "first_submit": {
+        "status": 200,
+        "body": {
+          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
+          "run_id": "8be23422-b183-4250-8617-7524e3d2bc84",
+          "task_id": "5f61bf60-88d5-4a57-ac38-8b024b939981",
+          "visit_id": "09dd2e7d-0eab-45ef-9620-a5afdcfd2a64",
+          "status": "written_back",
+          "task_status": "written_back",
+          "crm_mode": "batch",
+          "attempts": 1,
+          "written": [
+            {
+              "item_key": "item-1",
+              "operation": "create_visit",
+              "target_type": "visit",
+              "target_id": "9603c01c-1001-4b54-8ab0-91cd27227f82",
+              "version": 1
+            },
+            {
+              "item_key": "item-2",
+              "operation": "update_requirement",
+              "target_type": "requirement",
+              "target_id": "d023d98c-0657-449a-91c6-b1b0a14160d1",
+              "version": 4
+            },
+            {
+              "item_key": "item-3",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "19d0c971-29d6-4483-b1a2-0f026fa3413f",
+              "version": 1
+            },
+            {
+              "item_key": "item-4",
+              "operation": "update_contact_role",
+              "target_type": "contact",
+              "target_id": "1301583f-dad9-486c-a133-92029f680fd0",
+              "version": 3
+            },
+            {
+              "item_key": "item-5",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "d50fd32d-a03a-44f9-abd2-82da5b6d2370",
+              "version": 1
+            }
+          ],
+          "failed": [],
+          "excluded": [],
+          "counts": {
+            "written": 5,
+            "failed": 0,
+            "excluded": 0,
+            "total": 5
+          },
+          "completed_at": "2026-12-05T20:14:02+00:00",
+          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "undo_window_hours": 24
+        }
+      },
+      "second_submit": {
+        "status": 200,
+        "body": {
+          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
+          "run_id": "8be23422-b183-4250-8617-7524e3d2bc84",
+          "task_id": "5f61bf60-88d5-4a57-ac38-8b024b939981",
+          "visit_id": "09dd2e7d-0eab-45ef-9620-a5afdcfd2a64",
+          "status": "written_back",
+          "task_status": "written_back",
+          "crm_mode": "batch",
+          "attempts": 1,
+          "written": [
+            {
+              "item_key": "item-1",
+              "operation": "create_visit",
+              "target_type": "visit",
+              "target_id": "9603c01c-1001-4b54-8ab0-91cd27227f82",
+              "version": 1
+            },
+            {
+              "item_key": "item-2",
+              "operation": "update_requirement",
+              "target_type": "requirement",
+              "target_id": "d023d98c-0657-449a-91c6-b1b0a14160d1",
+              "version": 4
+            },
+            {
+              "item_key": "item-3",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "19d0c971-29d6-4483-b1a2-0f026fa3413f",
+              "version": 1
+            },
+            {
+              "item_key": "item-4",
+              "operation": "update_contact_role",
+              "target_type": "contact",
+              "target_id": "1301583f-dad9-486c-a133-92029f680fd0",
+              "version": 3
+            },
+            {
+              "item_key": "item-5",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "d50fd32d-a03a-44f9-abd2-82da5b6d2370",
+              "version": 1
+            }
+          ],
+          "failed": [],
+          "excluded": [],
+          "counts": {
+            "written": 5,
+            "failed": 0,
+            "excluded": 0,
+            "total": 5
+          },
+          "completed_at": "2026-12-05T20:14:02+00:00",
+          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "undo_window_hours": 24,
+          "replayed": true
+        },
+        "replay_header": "true"
+      },
+      "third_submit": {
+        "status": 200,
+        "body": {
+          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
+          "run_id": "8be23422-b183-4250-8617-7524e3d2bc84",
+          "task_id": "5f61bf60-88d5-4a57-ac38-8b024b939981",
+          "visit_id": "09dd2e7d-0eab-45ef-9620-a5afdcfd2a64",
+          "status": "written_back",
+          "task_status": "written_back",
+          "crm_mode": "batch",
+          "attempts": 1,
+          "written": [
+            {
+              "item_key": "item-1",
+              "operation": "create_visit",
+              "target_type": "visit",
+              "target_id": "9603c01c-1001-4b54-8ab0-91cd27227f82",
+              "version": 1
+            },
+            {
+              "item_key": "item-2",
+              "operation": "update_requirement",
+              "target_type": "requirement",
+              "target_id": "d023d98c-0657-449a-91c6-b1b0a14160d1",
+              "version": 4
+            },
+            {
+              "item_key": "item-3",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "19d0c971-29d6-4483-b1a2-0f026fa3413f",
+              "version": 1
+            },
+            {
+              "item_key": "item-4",
+              "operation": "update_contact_role",
+              "target_type": "contact",
+              "target_id": "1301583f-dad9-486c-a133-92029f680fd0",
+              "version": 3
+            },
+            {
+              "item_key": "item-5",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "d50fd32d-a03a-44f9-abd2-82da5b6d2370",
+              "version": 1
+            }
+          ],
+          "failed": [],
+          "excluded": [],
+          "counts": {
+            "written": 5,
+            "failed": 0,
+            "excluded": 0,
+            "total": 5
+          },
+          "completed_at": "2026-12-05T20:14:02+00:00",
+          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "undo_window_hours": 24,
+          "replayed": true
+        },
+        "replay_header": "true"
+      },
+      "crm_requests": {
+        "count": 1,
+        "requests": [
+          {
+            "kind": "batch",
+            "item_count": 5,
+            "ok_count": 5,
+            "failed_count": 0,
+            "item_keys": [
+              "item-1",
+              "item-2",
+              "item-3",
+              "item-4",
+              "item-5"
+            ],
+            "http_path": "/api/crm/batch"
+          }
+        ]
+      },
+      "writeback_logs": [
+        {
+          "item_key": "item-1",
+          "operation": "create_visit",
+          "status": "succeeded",
+          "target_type": "visit",
+          "target_id": "9603c01c-1001-4b54-8ab0-91cd27227f82",
+          "attempt": 1
+        },
+        {
+          "item_key": "item-2",
+          "operation": "update_requirement",
+          "status": "succeeded",
+          "target_type": "requirement",
+          "target_id": "d023d98c-0657-449a-91c6-b1b0a14160d1",
+          "attempt": 1
+        },
+        {
+          "item_key": "item-3",
+          "operation": "create_task",
+          "status": "succeeded",
+          "target_type": "task",
+          "target_id": "19d0c971-29d6-4483-b1a2-0f026fa3413f",
+          "attempt": 1
+        },
+        {
+          "item_key": "item-4",
+          "operation": "update_contact_role",
+          "status": "succeeded",
+          "target_type": "contact",
+          "target_id": "1301583f-dad9-486c-a133-92029f680fd0",
+          "attempt": 1
+        },
+        {
+          "item_key": "item-5",
+          "operation": "create_task",
+          "status": "succeeded",
+          "target_type": "task",
+          "target_id": "d50fd32d-a03a-44f9-abd2-82da5b6d2370",
+          "attempt": 1
+        }
+      ],
+      "crm_todos": [
+        {
+          "title": "3 个工作日内出具场地报价",
+          "dedupe_key": "sai:4239e751-07a9-47ec-a6e4-85bd390db6be:item-3",
+          "deleted_at": "None"
+        },
+        {
+          "title": "安排园区实地踏勘",
+          "dedupe_key": "sai:4239e751-07a9-47ec-a6e4-85bd390db6be:item-5",
+          "deleted_at": "None"
+        }
+      ],
+      "task_status": "written_back"
+    },
+    "AC2_部分失败与重试": {
+      "inject_fault": {
+        "item_key": "item-3",
+        "code": "CRM_VALIDATION_FAILED",
+        "message": "待办缺少责任人 userId"
+      },
+      "writeback": {
+        "status": 200,
+        "body": {
+          "preview_id": "1adf1260-69a0-489b-9b62-bf7daa6c2007",
+          "run_id": "c3ce541c-43aa-409b-9149-cc441899fbe7",
+          "task_id": "723227d0-9c69-4622-b419-ee1ad429294f",
+          "visit_id": "c9876c6f-d111-423f-b038-0fba80c8aba3",
+          "status": "partially_written",
+          "task_status": "partially_written",
+          "crm_mode": "batch",
+          "attempts": 1,
+          "written": [
+            {
+              "item_key": "item-1",
+              "operation": "create_visit",
+              "target_type": "visit",
+              "target_id": "fa658341-cc4e-4c92-aec9-6ea749258f5e",
+              "version": 1
+            },
+            {
+              "item_key": "item-2",
+              "operation": "update_requirement",
+              "target_type": "requirement",
+              "target_id": "2c380f46-a57a-4365-9418-3fb30c133306",
+              "version": 4
+            },
+            {
+              "item_key": "item-4",
+              "operation": "update_contact_role",
+              "target_type": "contact",
+              "target_id": "6f965a76-7e2e-4333-9eea-70de6f26e675",
+              "version": 3
+            },
+            {
+              "item_key": "item-5",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "af89e310-ebb3-4d90-a599-651eb3181352",
+              "version": 1
+            }
+          ],
+          "failed": [
+            {
+              "item_key": "item-3",
+              "operation": "create_task",
+              "code": "CRM_VALIDATION_FAILED",
+              "message": "待办缺少责任人 userId"
+            }
+          ],
+          "excluded": [],
+          "counts": {
+            "written": 4,
+            "failed": 1,
+            "excluded": 0,
+            "total": 5
+          },
+          "completed_at": "2026-12-05T20:14:02+00:00",
+          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "undo_window_hours": 24
+        }
+      },
+      "requirement_after_partial": {
+        "demand_tags": [
+          "场地租赁",
+          "产业资源对接"
+        ],
+        "budget_cents": 880000,
+        "stage": "qualified",
+        "version": 4
+      },
+      "logs_after_partial": [
+        {
+          "item_key": "item-1",
+          "status": "succeeded",
+          "attempt": 1,
+          "error_code": null
+        },
+        {
+          "item_key": "item-2",
+          "status": "succeeded",
+          "attempt": 1,
+          "error_code": null
+        },
+        {
+          "item_key": "item-3",
+          "status": "failed",
+          "attempt": 1,
+          "error_code": "CRM_VALIDATION_FAILED"
+        },
+        {
+          "item_key": "item-4",
+          "status": "succeeded",
+          "attempt": 1,
+          "error_code": null
+        },
+        {
+          "item_key": "item-5",
+          "status": "succeeded",
+          "attempt": 1,
+          "error_code": null
+        }
+      ],
+      "retry": {
+        "status": 200,
+        "body": {
+          "preview_id": "1adf1260-69a0-489b-9b62-bf7daa6c2007",
+          "run_id": "c3ce541c-43aa-409b-9149-cc441899fbe7",
+          "task_id": "723227d0-9c69-4622-b419-ee1ad429294f",
+          "visit_id": "c9876c6f-d111-423f-b038-0fba80c8aba3",
+          "status": "written_back",
+          "task_status": "written_back",
+          "crm_mode": "batch",
+          "attempts": 2,
+          "written": [
+            {
+              "item_key": "item-1",
+              "operation": "create_visit",
+              "target_type": "visit",
+              "target_id": "fa658341-cc4e-4c92-aec9-6ea749258f5e",
+              "version": 1
+            },
+            {
+              "item_key": "item-2",
+              "operation": "update_requirement",
+              "target_type": "requirement",
+              "target_id": "2c380f46-a57a-4365-9418-3fb30c133306",
+              "version": 4
+            },
+            {
+              "item_key": "item-3",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "5645a57e-abe8-4ac0-b757-37be5175dbd8",
+              "version": 1
+            },
+            {
+              "item_key": "item-4",
+              "operation": "update_contact_role",
+              "target_type": "contact",
+              "target_id": "6f965a76-7e2e-4333-9eea-70de6f26e675",
+              "version": 3
+            },
+            {
+              "item_key": "item-5",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "af89e310-ebb3-4d90-a599-651eb3181352",
+              "version": 1
+            }
+          ],
+          "failed": [],
+          "excluded": [],
+          "counts": {
+            "written": 5,
+            "failed": 0,
+            "excluded": 0,
+            "total": 5
+          },
+          "completed_at": "2026-12-05T20:14:02+00:00",
+          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "undo_window_hours": 24,
+          "retried": [
+            "item-3"
+          ]
+        }
+      },
+      "logs_after_retry": [
+        {
+          "item_key": "item-1",
+          "status": "succeeded",
+          "attempt": 1
+        },
+        {
+          "item_key": "item-2",
+          "status": "succeeded",
+          "attempt": 1
+        },
+        {
+          "item_key": "item-3",
+          "status": "failed",
+          "attempt": 1
+        },
+        {
+          "item_key": "item-3",
+          "status": "succeeded",
+          "attempt": 2
+        },
+        {
+          "item_key": "item-4",
+          "status": "succeeded",
+          "attempt": 1
+        },
+        {
+          "item_key": "item-5",
+          "status": "succeeded",
+          "attempt": 1
+        }
+      ],
+      "crm_requests": {
+        "count": 3,
+        "requests": [
+          {
+            "kind": "batch",
+            "item_count": 1,
+            "ok_count": 1,
+            "failed_count": 0,
+            "item_keys": [
+              "item-3"
+            ],
+            "http_path": "/api/crm/batch"
+          },
+          {
+            "kind": "batch",
+            "item_count": 5,
+            "ok_count": 4,
+            "failed_count": 1,
+            "item_keys": [
+              "item-1",
+              "item-2",
+              "item-3",
+              "item-4",
+              "item-5"
+            ],
+            "http_path": "/api/crm/batch"
+          },
+          {
+            "kind": "batch",
+            "item_count": 5,
+            "ok_count": 5,
+            "failed_count": 0,
+            "item_keys": [
+              "item-1",
+              "item-2",
+              "item-3",
+              "item-4",
+              "item-5"
+            ],
+            "http_path": "/api/crm/batch"
+          }
+        ]
+      }
+    },
+    "AC3_撤销": {
+      "writeback": {
+        "status": 200,
+        "body": {
+          "preview_id": "1e976770-1b74-466b-9713-636459de2e24",
+          "run_id": "7e135124-3ee5-4887-9f36-b85ab308c687",
+          "task_id": "d3a3c538-7f15-4669-97b3-6d431fa10761",
+          "visit_id": "63cfaa9c-66a7-4a3e-b879-01d0a13ca931",
+          "status": "written_back",
+          "task_status": "written_back",
+          "crm_mode": "batch",
+          "attempts": 1,
+          "written": [
+            {
+              "item_key": "item-1",
+              "operation": "create_visit",
+              "target_type": "visit",
+              "target_id": "288e3893-664f-40bd-afc2-5b9817b793f0",
+              "version": 1
+            },
+            {
+              "item_key": "item-2",
+              "operation": "update_requirement",
+              "target_type": "requirement",
+              "target_id": "a0368ebf-6d5e-46e9-96ed-8089509ff831",
+              "version": 4
+            },
+            {
+              "item_key": "item-3",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "1df27502-f238-495e-8122-449c7f33934c",
+              "version": 1
+            },
+            {
+              "item_key": "item-4",
+              "operation": "update_contact_role",
+              "target_type": "contact",
+              "target_id": "8d2c0e68-a909-4d1b-8b72-000bb280ca76",
+              "version": 3
+            },
+            {
+              "item_key": "item-5",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "becdd920-dcc9-4441-804c-a547daad31d3",
+              "version": 1
+            }
+          ],
+          "failed": [],
+          "excluded": [],
+          "counts": {
+            "written": 5,
+            "failed": 0,
+            "excluded": 0,
+            "total": 5
+          },
+          "completed_at": "2026-12-05T20:14:02+00:00",
+          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "undo_window_hours": 24
+        }
+      },
+      "requirement_before_undo": {
+        "demand_tags": [
+          "场地租赁",
+          "产业资源对接"
+        ],
+        "budget_cents": 880000,
+        "stage": "qualified",
+        "version": 4
+      },
+      "undo": {
+        "status": 200,
+        "body": {
+          "preview_id": "1e976770-1b74-466b-9713-636459de2e24",
+          "run_id": "7e135124-3ee5-4887-9f36-b85ab308c687",
+          "task_id": "d3a3c538-7f15-4669-97b3-6d431fa10761",
+          "visit_id": "63cfaa9c-66a7-4a3e-b879-01d0a13ca931",
+          "status": "undone",
+          "reverted": [
+            {
+              "item_key": "item-1",
+              "operation": "create_visit",
+              "target_type": "visit",
+              "target_id": "288e3893-664f-40bd-afc2-5b9817b793f0",
+              "action": "soft_deleted"
+            },
+            {
+              "item_key": "item-2",
+              "operation": "update_requirement",
+              "target_type": "requirement",
+              "target_id": "a0368ebf-6d5e-46e9-96ed-8089509ff831",
+              "action": "restored",
+              "restored": {
+                "demand_tags": [
+                  "场地租赁"
+                ],
+                "budget_cents": 500000,
+                "stage": "intake"
+              }
+            },
+            {
+              "item_key": "item-3",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "1df27502-f238-495e-8122-449c7f33934c",
+              "action": "soft_deleted"
+            },
+            {
+              "item_key": "item-4",
+              "operation": "update_contact_role",
+              "target_type": "contact",
+              "target_id": "8d2c0e68-a909-4d1b-8b72-000bb280ca76",
+              "action": "restored",
+              "restored": {
+                "role": "other",
+                "title": "行政总监"
+              }
+            },
+            {
+              "item_key": "item-5",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "becdd920-dcc9-4441-804c-a547daad31d3",
+              "action": "soft_deleted"
+            }
+          ],
+          "skipped": [],
+          "reason": "客户要求撤回",
+          "undone_by": "sales-001",
+          "undone_at": "2026-12-05T20:14:02+00:00",
+          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "counts": {
+            "reverted": 5,
+            "skipped": 0
+          }
+        }
+      },
+      "requirement_after_undo": {
+        "demand_tags": [
+          "场地租赁"
+        ],
+        "budget_cents": 500000,
+        "stage": "intake",
+        "version": 5
+      },
+      "contact_after_undo": {
+        "role": "other",
+        "version": 4
+      },
+      "created_todos_after_undo": [
+        {
+          "title": "3 个工作日内出具场地报价",
+          "deleted_at": "2026-12-05 20:14:02.547940"
+        },
+        {
+          "title": "安排园区实地踏勘",
+          "deleted_at": "2026-12-05 20:14:02.547940"
+        }
+      ],
+      "created_visit_after_undo": {
+        "id": "288e3893-664f-40bd-afc2-5b9817b793f0",
+        "deleted_at": "2026-12-05 20:14:02.547940"
+      }
+    },
+    "AC3b_超窗口": {
+      "advance": "24 小时 + 1 秒",
+      "undo": {
+        "status": 409,
+        "body": {
+          "code": "UNDO_WINDOW_EXPIRED",
+          "message": "已超过 24 小时撤销窗口",
+          "detail": {
+            "preview_id": "d73cf7f6-dc0d-40bb-9188-c583d9700426",
+            "completed_at": "2026-12-05T20:14:02+00:00",
+            "undo_deadline": "2026-12-06T20:14:02+00:00",
+            "now": "2026-12-06T20:14:03+00:00",
+            "undo_window_hours": 24
+          }
+        }
+      },
+      "requirement_still_written": {
+        "stage": "qualified",
+        "budget_cents": 880000
+      }
+    },
+    "excluded_items": {
+      "request_excluded": [
+        "item-5",
+        4
+      ],
+      "response": {
+        "status": 200,
+        "body": {
+          "preview_id": "9923d69d-cc02-4b02-9fe6-5f62e299533e",
+          "run_id": "a69c5ab6-5c89-4b5d-86f3-85688e79dec4",
+          "task_id": "5b8d68b9-452d-4139-81c1-c39c2c5fcd00",
+          "visit_id": "9e21a1f5-c57b-498d-8ad0-cbc4a810e806",
+          "status": "written_back",
+          "task_status": "written_back",
+          "crm_mode": "batch",
+          "attempts": 1,
+          "written": [
+            {
+              "item_key": "item-1",
+              "operation": "create_visit",
+              "target_type": "visit",
+              "target_id": "ddaa3c1c-946c-4da1-824a-e815777d9f6c",
+              "version": 1
+            },
+            {
+              "item_key": "item-2",
+              "operation": "update_requirement",
+              "target_type": "requirement",
+              "target_id": "accad7e4-e336-4144-94d9-99b2549ea5bd",
+              "version": 4
+            },
+            {
+              "item_key": "item-3",
+              "operation": "create_task",
+              "target_type": "task",
+              "target_id": "9786616d-cbe2-4ea5-b83d-fd204a157d29",
+              "version": 1
+            }
+          ],
+          "failed": [],
+          "excluded": [
+            "item-4",
+            "item-5"
+          ],
+          "counts": {
+            "written": 3,
+            "failed": 0,
+            "excluded": 2,
+            "total": 3
+          },
+          "completed_at": "2026-12-05T20:14:02+00:00",
+          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "undo_window_hours": 24
+        }
+      },
+      "logs": [
+        {
+          "item_key": "item-1",
+          "status": "succeeded"
+        },
+        {
+          "item_key": "item-2",
+          "status": "succeeded"
+        },
+        {
+          "item_key": "item-3",
+          "status": "succeeded"
+        },
+        {
+          "item_key": "item-4",
+          "status": "excluded"
+        },
+        {
+          "item_key": "item-5",
+          "status": "excluded"
+        }
+      ]
+    }
+  }
+}

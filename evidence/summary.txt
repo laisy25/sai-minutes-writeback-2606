@@ -1,0 +1,9 @@
+# 证据摘要（2026-12-05T20:14:01+00:00）
+
+- AC4：未确认写回 → 409 REVIEW_REQUIRED，CRM 收单 0 组
+- AC1：三次提交，CRM 只收到 1 组请求（批次含 5 项），待办 2 条、去重键唯一
+- AC2：注入 item-3 失败 → status=partially_written，成功 4 项已落库；失败项单独重试后 status=written_back，attempts=2
+- AC3：撤销后需求字段回到旧值（intake/500000）、新建待办与拜访记录软删除
+- AC3b：把时钟推到 24 小时后 → 409 UNDO_WINDOW_EXPIRED，数据保持写回后的值
+- 取消勾选：item-4/item-5 不写 CRM，日志里留 excluded 记号
+- 迁移：真实 PostgreSQL 上 upgrade head / downgrade base 往返，唯一索引存在

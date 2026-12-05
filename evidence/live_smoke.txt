@@ -1,0 +1,183 @@
+# 真 HTTP 冒烟（2026-12-05T20:17:49+00:00）
+base_url = http://127.0.0.1:8123
+visit_id = 7ee6dde4-3854-4adf-8312-24b345d79e5a
+task_id = 3845df06-ef46-4da1-b31c-cf14d8d772b2
+preview_id = 7065c698-42a7-4337-bbdf-69a908087707
+
+## GET /healthz
+{
+  "status": "ok",
+  "service": "sai-minutes-writeback"
+}
+
+
+## AC4 未确认直接写回
+{
+  "status": 409,
+  "body": {
+    "code": "REVIEW_REQUIRED",
+    "message": "未完成复核确认，不能写回",
+    "detail": {
+      "preview_id": "7065c698-42a7-4337-bbdf-69a908087707",
+      "required_level": "L1",
+      "approval_status": null,
+      "approver_id": null,
+      "preview_owner": "sales-001"
+    }
+  }
+}
+
+
+## POST /previews/{id}/confirm
+{
+  "preview_id": "7065c698-42a7-4337-bbdf-69a908087707",
+  "task_id": "3845df06-ef46-4da1-b31c-cf14d8d772b2",
+  "level": "L1",
+  "status": "approved",
+  "approver_id": "sales-001",
+  "decided_at": "2026-12-05T20:17:50.205576+00:00"
+}
+
+
+## AC1 首次写回
+{
+  "status": 200,
+  "body": {
+    "preview_id": "7065c698-42a7-4337-bbdf-69a908087707",
+    "run_id": "9d6cf126-c7dc-494e-a318-24b8a302d2bf",
+    "task_id": "3845df06-ef46-4da1-b31c-cf14d8d772b2",
+    "visit_id": "7ee6dde4-3854-4adf-8312-24b345d79e5a",
+    "status": "written_back",
+    "task_status": "written_back",
+    "crm_mode": "batch",
+    "attempts": 1,
+    "written": [
+      {
+        "item_key": "item-1",
+        "operation": "create_visit",
+        "target_type": "visit",
+        "target_id": "30efbc1d-42b5-412d-b56e-d112d7cebce8",
+        "version": 1
+      },
+      {
+        "item_key": "item-2",
+        "operation": "update_requirement",
+        "target_type": "requirement",
+        "target_id": "73bf1445-6c7c-45c8-a8d8-324737ce4d21",
+        "version": 4
+      },
+      {
+        "item_key": "item-3",
+        "operation": "create_task",
+        "target_type": "task",
+        "target_id": "1caccc13-db8a-4896-8afd-5151b682bf0b",
+        "version": 1
+      },
+      {
+        "item_key": "item-4",
+        "operation": "update_contact_role",
+        "target_type": "contact",
+        "target_id": "d7ddd9d7-1110-4d8f-8acb-d917593ec48e",
+        "version": 3
+      },
+      {
+        "item_key": "item-5",
+        "operation": "create_task",
+        "target_type": "task",
+        "target_id": "28926599-15f9-469a-ac40-c7b014ea14aa",
+        "version": 1
+      }
+    ],
+    "failed": [],
+    "excluded": [],
+    "counts": {
+      "written": 5,
+      "failed": 0,
+      "excluded": 0,
+      "total": 5
+    },
+    "completed_at": "2026-12-05T20:17:50+00:00",
+    "undo_deadline": "2026-12-06T20:17:50+00:00",
+    "undo_window_hours": 24
+  }
+}
+
+
+## AC1 第二次提交
+{
+  "status": 200,
+  "replay_header": "true",
+  "replayed": true,
+  "written_equals_first": true
+}
+
+
+## AC1 第三次提交
+{
+  "status": 200,
+  "replayed": true
+}
+
+
+## AC1 CRM 桩收单记录
+{
+  "count": 1,
+  "requests": [
+    {
+      "kind": "batch",
+      "item_count": 5,
+      "ok_count": 5,
+      "failed_count": 0,
+      "item_keys": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4",
+        "item-5"
+      ],
+      "http_path": "/api/crm/batch"
+    }
+  ]
+}
+
+
+## 逐项日志
+[
+  {
+    "item_key": "item-1",
+    "operation": "create_visit",
+    "status": "succeeded",
+    "target_id": "30efbc1d-42b5-412d-b56e-d112d7cebce8"
+  },
+  {
+    "item_key": "item-2",
+    "operation": "update_requirement",
+    "status": "succeeded",
+    "target_id": "73bf1445-6c7c-45c8-a8d8-324737ce4d21"
+  },
+  {
+    "item_key": "item-3",
+    "operation": "create_task",
+    "status": "succeeded",
+    "target_id": "1caccc13-db8a-4896-8afd-5151b682bf0b"
+  },
+  {
+    "item_key": "item-4",
+    "operation": "update_contact_role",
+    "status": "succeeded",
+    "target_id": "d7ddd9d7-1110-4d8f-8acb-d917593ec48e"
+  },
+  {
+    "item_key": "item-5",
+    "operation": "create_task",
+    "status": "succeeded",
+    "target_id": "28926599-15f9-469a-ac40-c7b014ea14aa"
+  }
+]
+
+
+## 任务状态
+{
+  "task_status": "written_back"
+}
+

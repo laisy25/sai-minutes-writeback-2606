@@ -1,0 +1,125 @@
+# alembic on postgresql+psycopg://postgres@127.0.0.1:5455/sai2606
+
+$ alembic downgrade base
+exit=0
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+
+
+$ alembic upgrade head
+exit=0
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261206_0001, 纪要写回 / 撤销：11 张表
+
+
+# 迁移后的结构
+{
+  "tables": [
+    "alembic_version",
+    "crm_contacts",
+    "crm_request_logs",
+    "crm_requirements",
+    "crm_tasks",
+    "crm_visits",
+    "sai_minutes_previews",
+    "sai_minutes_tasks",
+    "sai_review_approvals",
+    "sai_visits",
+    "sai_writeback_logs",
+    "sai_writeback_runs"
+  ],
+  "sai_writeback_runs_indexes": [
+    {
+      "name": "ix_sai_writeback_runs_org_id",
+      "unique": false,
+      "column_names": [
+        "org_id"
+      ],
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    {
+      "name": "ix_sai_writeback_runs_preview_id",
+      "unique": true,
+      "column_names": [
+        "preview_id"
+      ],
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    {
+      "name": "ix_sai_writeback_runs_site_id",
+      "unique": false,
+      "column_names": [
+        "site_id"
+      ],
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    {
+      "name": "ix_sai_writeback_runs_task_id",
+      "unique": false,
+      "column_names": [
+        "task_id"
+      ],
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    {
+      "name": "ix_sai_writeback_runs_visit_id",
+      "unique": false,
+      "column_names": [
+        "visit_id"
+      ],
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    }
+  ],
+  "crm_tasks_indexes": [
+    {
+      "name": "ix_crm_tasks_dedupe_key",
+      "unique": true,
+      "column_names": [
+        "dedupe_key"
+      ],
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    {
+      "name": "ix_crm_tasks_org_id",
+      "unique": false,
+      "column_names": [
+        "org_id"
+      ],
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    },
+    {
+      "name": "ix_crm_tasks_site_id",
+      "unique": false,
+      "column_names": [
+        "site_id"
+      ],
+      "dialect_options": {
+        "postgresql_include": []
+      }
+    }
+  ]
+}
+
+$ alembic downgrade base
+exit=0
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 20261206_0001 -> , 纪要写回 / 撤销：11 张表
+
+
+# downgrade 后剩余表: ['alembic_version']
