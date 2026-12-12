@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-05T20:14:01+00:00",
+  "generated_at": "2026-12-12T15:43:26+00:00",
   "database_url": "sqlite:///C:/Users/36315/Documents/deepseek-harness/default-workspace/deliveries/clawhunt-2606/var/evidence.db",
   "acs": {
     "AC4_未复核确认": {
       "request": {
-        "POST": "/api/sai/visits/09dd2e7d-0eab-45ef-9620-a5afdcfd2a64/minutes/5f61bf60-88d5-4a57-ac38-8b024b939981/writeback",
+        "POST": "/api/sai/visits/29ffa76f-1d07-456c-b541-d5569c1d70b9/minutes/f5a3da35-efdd-4354-85bb-f27fdf44df8b/writeback",
         "body": {
-          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be"
+          "preview_id": "e914837a-0c24-45e2-a3b1-4ae38dce2625"
         }
       },
       "response": {
@@ -15,7 +15,7 @@
           "code": "REVIEW_REQUIRED",
           "message": "未完成复核确认，不能写回",
           "detail": {
-            "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
+            "preview_id": "e914837a-0c24-45e2-a3b1-4ae38dce2625",
             "required_level": "L1",
             "approval_status": null,
             "approver_id": null,
@@ -32,21 +32,21 @@
       "confirm": {
         "status": 200,
         "body": {
-          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
-          "task_id": "5f61bf60-88d5-4a57-ac38-8b024b939981",
+          "preview_id": "e914837a-0c24-45e2-a3b1-4ae38dce2625",
+          "task_id": "f5a3da35-efdd-4354-85bb-f27fdf44df8b",
           "level": "L1",
           "status": "approved",
           "approver_id": "sales-001",
-          "decided_at": "2026-12-05T20:14:02.009761+00:00"
+          "decided_at": "2026-12-12T15:43:26.549431+00:00"
         }
       },
       "first_submit": {
         "status": 200,
         "body": {
-          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
-          "run_id": "8be23422-b183-4250-8617-7524e3d2bc84",
-          "task_id": "5f61bf60-88d5-4a57-ac38-8b024b939981",
-          "visit_id": "09dd2e7d-0eab-45ef-9620-a5afdcfd2a64",
+          "preview_id": "e914837a-0c24-45e2-a3b1-4ae38dce2625",
+          "run_id": "cd82789c-c154-4a79-91f5-442d4b0c1c51",
+          "task_id": "f5a3da35-efdd-4354-85bb-f27fdf44df8b",
+          "visit_id": "29ffa76f-1d07-456c-b541-d5569c1d70b9",
           "status": "written_back",
           "task_status": "written_back",
           "crm_mode": "batch",
@@ -56,35 +56,35 @@
               "item_key": "item-1",
               "operation": "create_visit",
               "target_type": "visit",
-              "target_id": "9603c01c-1001-4b54-8ab0-91cd27227f82",
+              "target_id": "d7c2fe30-cd7d-4445-bed1-9e464785b10e",
               "version": 1
             },
             {
               "item_key": "item-2",
               "operation": "update_requirement",
               "target_type": "requirement",
-              "target_id": "d023d98c-0657-449a-91c6-b1b0a14160d1",
+              "target_id": "045addb6-b427-487d-9a06-945a8d6d9c75",
               "version": 4
             },
             {
               "item_key": "item-3",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "19d0c971-29d6-4483-b1a2-0f026fa3413f",
+              "target_id": "bf98f5dd-05c8-402f-b56e-9f9174710587",
               "version": 1
             },
             {
               "item_key": "item-4",
               "operation": "update_contact_role",
               "target_type": "contact",
-              "target_id": "1301583f-dad9-486c-a133-92029f680fd0",
+              "target_id": "9dae8362-2d2c-432e-ac6d-cac6b3154e9d",
               "version": 3
             },
             {
               "item_key": "item-5",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "d50fd32d-a03a-44f9-abd2-82da5b6d2370",
+              "target_id": "9eefe5d2-c6a9-443d-b38f-b487cf4be3ad",
               "version": 1
             }
           ],
@@ -96,18 +96,18 @@
             "excluded": 0,
             "total": 5
           },
-          "completed_at": "2026-12-05T20:14:02+00:00",
-          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "completed_at": "2026-12-12T15:43:26+00:00",
+          "undo_deadline": "2026-12-13T15:43:26+00:00",
           "undo_window_hours": 24
         }
       },
       "second_submit": {
         "status": 200,
         "body": {
-          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
-          "run_id": "8be23422-b183-4250-8617-7524e3d2bc84",
-          "task_id": "5f61bf60-88d5-4a57-ac38-8b024b939981",
-          "visit_id": "09dd2e7d-0eab-45ef-9620-a5afdcfd2a64",
+          "preview_id": "e914837a-0c24-45e2-a3b1-4ae38dce2625",
+          "run_id": "cd82789c-c154-4a79-91f5-442d4b0c1c51",
+          "task_id": "f5a3da35-efdd-4354-85bb-f27fdf44df8b",
+          "visit_id": "29ffa76f-1d07-456c-b541-d5569c1d70b9",
           "status": "written_back",
           "task_status": "written_back",
           "crm_mode": "batch",
@@ -117,35 +117,35 @@
               "item_key": "item-1",
               "operation": "create_visit",
               "target_type": "visit",
-              "target_id": "9603c01c-1001-4b54-8ab0-91cd27227f82",
+              "target_id": "d7c2fe30-cd7d-4445-bed1-9e464785b10e",
               "version": 1
             },
             {
               "item_key": "item-2",
               "operation": "update_requirement",
               "target_type": "requirement",
-              "target_id": "d023d98c-0657-449a-91c6-b1b0a14160d1",
+              "target_id": "045addb6-b427-487d-9a06-945a8d6d9c75",
               "version": 4
             },
             {
               "item_key": "item-3",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "19d0c971-29d6-4483-b1a2-0f026fa3413f",
+              "target_id": "bf98f5dd-05c8-402f-b56e-9f9174710587",
               "version": 1
             },
             {
               "item_key": "item-4",
               "operation": "update_contact_role",
               "target_type": "contact",
-              "target_id": "1301583f-dad9-486c-a133-92029f680fd0",
+              "target_id": "9dae8362-2d2c-432e-ac6d-cac6b3154e9d",
               "version": 3
             },
             {
               "item_key": "item-5",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "d50fd32d-a03a-44f9-abd2-82da5b6d2370",
+              "target_id": "9eefe5d2-c6a9-443d-b38f-b487cf4be3ad",
               "version": 1
             }
           ],
@@ -157,8 +157,8 @@
             "excluded": 0,
             "total": 5
           },
-          "completed_at": "2026-12-05T20:14:02+00:00",
-          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "completed_at": "2026-12-12T15:43:26+00:00",
+          "undo_deadline": "2026-12-13T15:43:26+00:00",
           "undo_window_hours": 24,
           "replayed": true
         },
@@ -167,10 +167,10 @@
       "third_submit": {
         "status": 200,
         "body": {
-          "preview_id": "4239e751-07a9-47ec-a6e4-85bd390db6be",
-          "run_id": "8be23422-b183-4250-8617-7524e3d2bc84",
-          "task_id": "5f61bf60-88d5-4a57-ac38-8b024b939981",
-          "visit_id": "09dd2e7d-0eab-45ef-9620-a5afdcfd2a64",
+          "preview_id": "e914837a-0c24-45e2-a3b1-4ae38dce2625",
+          "run_id": "cd82789c-c154-4a79-91f5-442d4b0c1c51",
+          "task_id": "f5a3da35-efdd-4354-85bb-f27fdf44df8b",
+          "visit_id": "29ffa76f-1d07-456c-b541-d5569c1d70b9",
           "status": "written_back",
           "task_status": "written_back",
           "crm_mode": "batch",
@@ -180,35 +180,35 @@
               "item_key": "item-1",
               "operation": "create_visit",
               "target_type": "visit",
-              "target_id": "9603c01c-1001-4b54-8ab0-91cd27227f82",
+              "target_id": "d7c2fe30-cd7d-4445-bed1-9e464785b10e",
               "version": 1
             },
             {
               "item_key": "item-2",
               "operation": "update_requirement",
               "target_type": "requirement",
-              "target_id": "d023d98c-0657-449a-91c6-b1b0a14160d1",
+              "target_id": "045addb6-b427-487d-9a06-945a8d6d9c75",
               "version": 4
             },
             {
               "item_key": "item-3",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "19d0c971-29d6-4483-b1a2-0f026fa3413f",
+              "target_id": "bf98f5dd-05c8-402f-b56e-9f9174710587",
               "version": 1
             },
             {
               "item_key": "item-4",
               "operation": "update_contact_role",
               "target_type": "contact",
-              "target_id": "1301583f-dad9-486c-a133-92029f680fd0",
+              "target_id": "9dae8362-2d2c-432e-ac6d-cac6b3154e9d",
               "version": 3
             },
             {
               "item_key": "item-5",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "d50fd32d-a03a-44f9-abd2-82da5b6d2370",
+              "target_id": "9eefe5d2-c6a9-443d-b38f-b487cf4be3ad",
               "version": 1
             }
           ],
@@ -220,8 +220,8 @@
             "excluded": 0,
             "total": 5
           },
-          "completed_at": "2026-12-05T20:14:02+00:00",
-          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "completed_at": "2026-12-12T15:43:26+00:00",
+          "undo_deadline": "2026-12-13T15:43:26+00:00",
           "undo_window_hours": 24,
           "replayed": true
         },
@@ -252,7 +252,7 @@
           "operation": "create_visit",
           "status": "succeeded",
           "target_type": "visit",
-          "target_id": "9603c01c-1001-4b54-8ab0-91cd27227f82",
+          "target_id": "d7c2fe30-cd7d-4445-bed1-9e464785b10e",
           "attempt": 1
         },
         {
@@ -260,7 +260,7 @@
           "operation": "update_requirement",
           "status": "succeeded",
           "target_type": "requirement",
-          "target_id": "d023d98c-0657-449a-91c6-b1b0a14160d1",
+          "target_id": "045addb6-b427-487d-9a06-945a8d6d9c75",
           "attempt": 1
         },
         {
@@ -268,7 +268,7 @@
           "operation": "create_task",
           "status": "succeeded",
           "target_type": "task",
-          "target_id": "19d0c971-29d6-4483-b1a2-0f026fa3413f",
+          "target_id": "bf98f5dd-05c8-402f-b56e-9f9174710587",
           "attempt": 1
         },
         {
@@ -276,7 +276,7 @@
           "operation": "update_contact_role",
           "status": "succeeded",
           "target_type": "contact",
-          "target_id": "1301583f-dad9-486c-a133-92029f680fd0",
+          "target_id": "9dae8362-2d2c-432e-ac6d-cac6b3154e9d",
           "attempt": 1
         },
         {
@@ -284,19 +284,19 @@
           "operation": "create_task",
           "status": "succeeded",
           "target_type": "task",
-          "target_id": "d50fd32d-a03a-44f9-abd2-82da5b6d2370",
+          "target_id": "9eefe5d2-c6a9-443d-b38f-b487cf4be3ad",
           "attempt": 1
         }
       ],
       "crm_todos": [
         {
           "title": "3 个工作日内出具场地报价",
-          "dedupe_key": "sai:4239e751-07a9-47ec-a6e4-85bd390db6be:item-3",
+          "dedupe_key": "sai:e914837a-0c24-45e2-a3b1-4ae38dce2625:item-3",
           "deleted_at": "None"
         },
         {
           "title": "安排园区实地踏勘",
-          "dedupe_key": "sai:4239e751-07a9-47ec-a6e4-85bd390db6be:item-5",
+          "dedupe_key": "sai:e914837a-0c24-45e2-a3b1-4ae38dce2625:item-5",
           "deleted_at": "None"
         }
       ],
@@ -311,10 +311,10 @@
       "writeback": {
         "status": 200,
         "body": {
-          "preview_id": "1adf1260-69a0-489b-9b62-bf7daa6c2007",
-          "run_id": "c3ce541c-43aa-409b-9149-cc441899fbe7",
-          "task_id": "723227d0-9c69-4622-b419-ee1ad429294f",
-          "visit_id": "c9876c6f-d111-423f-b038-0fba80c8aba3",
+          "preview_id": "13acc41c-c939-4d89-9f18-89b681b7221c",
+          "run_id": "da642a12-4b06-4d52-a0ca-c13ba7a3a818",
+          "task_id": "5e72a890-bcf7-4895-b0f5-240ee06c401a",
+          "visit_id": "fa7e90c6-041f-4ae7-8d88-4653f9e39bc8",
           "status": "partially_written",
           "task_status": "partially_written",
           "crm_mode": "batch",
@@ -324,28 +324,28 @@
               "item_key": "item-1",
               "operation": "create_visit",
               "target_type": "visit",
-              "target_id": "fa658341-cc4e-4c92-aec9-6ea749258f5e",
+              "target_id": "c4289807-a4dd-40e0-8222-664fe7b47d5b",
               "version": 1
             },
             {
               "item_key": "item-2",
               "operation": "update_requirement",
               "target_type": "requirement",
-              "target_id": "2c380f46-a57a-4365-9418-3fb30c133306",
+              "target_id": "fe77be0c-a577-41c4-b90c-2886e163967e",
               "version": 4
             },
             {
               "item_key": "item-4",
               "operation": "update_contact_role",
               "target_type": "contact",
-              "target_id": "6f965a76-7e2e-4333-9eea-70de6f26e675",
+              "target_id": "4038d4ae-ab69-418c-9c87-653ab7c20877",
               "version": 3
             },
             {
               "item_key": "item-5",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "af89e310-ebb3-4d90-a599-651eb3181352",
+              "target_id": "13d51356-c3e6-4ce5-95a5-93aa9d1e658d",
               "version": 1
             }
           ],
@@ -364,8 +364,8 @@
             "excluded": 0,
             "total": 5
           },
-          "completed_at": "2026-12-05T20:14:02+00:00",
-          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "completed_at": "2026-12-12T15:43:26+00:00",
+          "undo_deadline": "2026-12-13T15:43:26+00:00",
           "undo_window_hours": 24
         }
       },
@@ -413,10 +413,10 @@
       "retry": {
         "status": 200,
         "body": {
-          "preview_id": "1adf1260-69a0-489b-9b62-bf7daa6c2007",
-          "run_id": "c3ce541c-43aa-409b-9149-cc441899fbe7",
-          "task_id": "723227d0-9c69-4622-b419-ee1ad429294f",
-          "visit_id": "c9876c6f-d111-423f-b038-0fba80c8aba3",
+          "preview_id": "13acc41c-c939-4d89-9f18-89b681b7221c",
+          "run_id": "da642a12-4b06-4d52-a0ca-c13ba7a3a818",
+          "task_id": "5e72a890-bcf7-4895-b0f5-240ee06c401a",
+          "visit_id": "fa7e90c6-041f-4ae7-8d88-4653f9e39bc8",
           "status": "written_back",
           "task_status": "written_back",
           "crm_mode": "batch",
@@ -426,35 +426,35 @@
               "item_key": "item-1",
               "operation": "create_visit",
               "target_type": "visit",
-              "target_id": "fa658341-cc4e-4c92-aec9-6ea749258f5e",
+              "target_id": "c4289807-a4dd-40e0-8222-664fe7b47d5b",
               "version": 1
             },
             {
               "item_key": "item-2",
               "operation": "update_requirement",
               "target_type": "requirement",
-              "target_id": "2c380f46-a57a-4365-9418-3fb30c133306",
+              "target_id": "fe77be0c-a577-41c4-b90c-2886e163967e",
               "version": 4
             },
             {
               "item_key": "item-3",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "5645a57e-abe8-4ac0-b757-37be5175dbd8",
+              "target_id": "dda9fc45-acce-4ac6-8ad6-3a716e152b00",
               "version": 1
             },
             {
               "item_key": "item-4",
               "operation": "update_contact_role",
               "target_type": "contact",
-              "target_id": "6f965a76-7e2e-4333-9eea-70de6f26e675",
+              "target_id": "4038d4ae-ab69-418c-9c87-653ab7c20877",
               "version": 3
             },
             {
               "item_key": "item-5",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "af89e310-ebb3-4d90-a599-651eb3181352",
+              "target_id": "13d51356-c3e6-4ce5-95a5-93aa9d1e658d",
               "version": 1
             }
           ],
@@ -466,8 +466,8 @@
             "excluded": 0,
             "total": 5
           },
-          "completed_at": "2026-12-05T20:14:02+00:00",
-          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "completed_at": "2026-12-12T15:43:26+00:00",
+          "undo_deadline": "2026-12-13T15:43:26+00:00",
           "undo_window_hours": 24,
           "retried": [
             "item-3"
@@ -554,10 +554,10 @@
       "writeback": {
         "status": 200,
         "body": {
-          "preview_id": "1e976770-1b74-466b-9713-636459de2e24",
-          "run_id": "7e135124-3ee5-4887-9f36-b85ab308c687",
-          "task_id": "d3a3c538-7f15-4669-97b3-6d431fa10761",
-          "visit_id": "63cfaa9c-66a7-4a3e-b879-01d0a13ca931",
+          "preview_id": "eb1f1ef8-a4c4-4238-9c85-40b14c121914",
+          "run_id": "e459d0f1-231b-468c-b22f-a3561109ee40",
+          "task_id": "6005a1b8-5fb7-40c2-bd9d-13002993271a",
+          "visit_id": "c18fd5f1-0afc-4fa7-9e5a-7479a5f264b7",
           "status": "written_back",
           "task_status": "written_back",
           "crm_mode": "batch",
@@ -567,35 +567,35 @@
               "item_key": "item-1",
               "operation": "create_visit",
               "target_type": "visit",
-              "target_id": "288e3893-664f-40bd-afc2-5b9817b793f0",
+              "target_id": "661a3a00-1247-4ec7-989a-21c5a815d47e",
               "version": 1
             },
             {
               "item_key": "item-2",
               "operation": "update_requirement",
               "target_type": "requirement",
-              "target_id": "a0368ebf-6d5e-46e9-96ed-8089509ff831",
+              "target_id": "ba3bff89-3fd0-4ab3-bdc1-7586c45e1c08",
               "version": 4
             },
             {
               "item_key": "item-3",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "1df27502-f238-495e-8122-449c7f33934c",
+              "target_id": "31040419-a6ed-4520-9080-e5a061ca999a",
               "version": 1
             },
             {
               "item_key": "item-4",
               "operation": "update_contact_role",
               "target_type": "contact",
-              "target_id": "8d2c0e68-a909-4d1b-8b72-000bb280ca76",
+              "target_id": "c4258625-4b4c-46fe-8ce0-2e2c6728a13e",
               "version": 3
             },
             {
               "item_key": "item-5",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "becdd920-dcc9-4441-804c-a547daad31d3",
+              "target_id": "a3323eb3-6a9b-437e-87ad-f5ae4bee6afa",
               "version": 1
             }
           ],
@@ -607,8 +607,8 @@
             "excluded": 0,
             "total": 5
           },
-          "completed_at": "2026-12-05T20:14:02+00:00",
-          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "completed_at": "2026-12-12T15:43:26+00:00",
+          "undo_deadline": "2026-12-13T15:43:26+00:00",
           "undo_window_hours": 24
         }
       },
@@ -624,24 +624,24 @@
       "undo": {
         "status": 200,
         "body": {
-          "preview_id": "1e976770-1b74-466b-9713-636459de2e24",
-          "run_id": "7e135124-3ee5-4887-9f36-b85ab308c687",
-          "task_id": "d3a3c538-7f15-4669-97b3-6d431fa10761",
-          "visit_id": "63cfaa9c-66a7-4a3e-b879-01d0a13ca931",
+          "preview_id": "eb1f1ef8-a4c4-4238-9c85-40b14c121914",
+          "run_id": "e459d0f1-231b-468c-b22f-a3561109ee40",
+          "task_id": "6005a1b8-5fb7-40c2-bd9d-13002993271a",
+          "visit_id": "c18fd5f1-0afc-4fa7-9e5a-7479a5f264b7",
           "status": "undone",
           "reverted": [
             {
               "item_key": "item-1",
               "operation": "create_visit",
               "target_type": "visit",
-              "target_id": "288e3893-664f-40bd-afc2-5b9817b793f0",
+              "target_id": "661a3a00-1247-4ec7-989a-21c5a815d47e",
               "action": "soft_deleted"
             },
             {
               "item_key": "item-2",
               "operation": "update_requirement",
               "target_type": "requirement",
-              "target_id": "a0368ebf-6d5e-46e9-96ed-8089509ff831",
+              "target_id": "ba3bff89-3fd0-4ab3-bdc1-7586c45e1c08",
               "action": "restored",
               "restored": {
                 "demand_tags": [
@@ -655,14 +655,14 @@
               "item_key": "item-3",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "1df27502-f238-495e-8122-449c7f33934c",
+              "target_id": "31040419-a6ed-4520-9080-e5a061ca999a",
               "action": "soft_deleted"
             },
             {
               "item_key": "item-4",
               "operation": "update_contact_role",
               "target_type": "contact",
-              "target_id": "8d2c0e68-a909-4d1b-8b72-000bb280ca76",
+              "target_id": "c4258625-4b4c-46fe-8ce0-2e2c6728a13e",
               "action": "restored",
               "restored": {
                 "role": "other",
@@ -673,15 +673,15 @@
               "item_key": "item-5",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "becdd920-dcc9-4441-804c-a547daad31d3",
+              "target_id": "a3323eb3-6a9b-437e-87ad-f5ae4bee6afa",
               "action": "soft_deleted"
             }
           ],
           "skipped": [],
           "reason": "客户要求撤回",
           "undone_by": "sales-001",
-          "undone_at": "2026-12-05T20:14:02+00:00",
-          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "undone_at": "2026-12-12T15:43:26+00:00",
+          "undo_deadline": "2026-12-13T15:43:26+00:00",
           "counts": {
             "reverted": 5,
             "skipped": 0
@@ -703,16 +703,16 @@
       "created_todos_after_undo": [
         {
           "title": "3 个工作日内出具场地报价",
-          "deleted_at": "2026-12-05 20:14:02.547940"
+          "deleted_at": "2026-12-12 15:43:26.959930"
         },
         {
           "title": "安排园区实地踏勘",
-          "deleted_at": "2026-12-05 20:14:02.547940"
+          "deleted_at": "2026-12-12 15:43:26.959930"
         }
       ],
       "created_visit_after_undo": {
-        "id": "288e3893-664f-40bd-afc2-5b9817b793f0",
-        "deleted_at": "2026-12-05 20:14:02.547940"
+        "id": "661a3a00-1247-4ec7-989a-21c5a815d47e",
+        "deleted_at": "2026-12-12 15:43:26.959930"
       }
     },
     "AC3b_超窗口": {
@@ -723,10 +723,10 @@
           "code": "UNDO_WINDOW_EXPIRED",
           "message": "已超过 24 小时撤销窗口",
           "detail": {
-            "preview_id": "d73cf7f6-dc0d-40bb-9188-c583d9700426",
-            "completed_at": "2026-12-05T20:14:02+00:00",
-            "undo_deadline": "2026-12-06T20:14:02+00:00",
-            "now": "2026-12-06T20:14:03+00:00",
+            "preview_id": "c061ce58-0554-453e-8a24-4ccbfa362b4d",
+            "completed_at": "2026-12-12T15:43:27+00:00",
+            "undo_deadline": "2026-12-13T15:43:27+00:00",
+            "now": "2026-12-13T15:43:28+00:00",
             "undo_window_hours": 24
           }
         }
@@ -744,10 +744,10 @@
       "response": {
         "status": 200,
         "body": {
-          "preview_id": "9923d69d-cc02-4b02-9fe6-5f62e299533e",
-          "run_id": "a69c5ab6-5c89-4b5d-86f3-85688e79dec4",
-          "task_id": "5b8d68b9-452d-4139-81c1-c39c2c5fcd00",
-          "visit_id": "9e21a1f5-c57b-498d-8ad0-cbc4a810e806",
+          "preview_id": "2e3c7503-b6b6-4cba-8fc5-94d03c117366",
+          "run_id": "83757ce3-2426-46c9-95a0-4adeece50591",
+          "task_id": "ba8172e0-141c-4059-993c-981ef86e3fa8",
+          "visit_id": "60d06ff7-d348-4129-8523-2cb89996976d",
           "status": "written_back",
           "task_status": "written_back",
           "crm_mode": "batch",
@@ -757,21 +757,21 @@
               "item_key": "item-1",
               "operation": "create_visit",
               "target_type": "visit",
-              "target_id": "ddaa3c1c-946c-4da1-824a-e815777d9f6c",
+              "target_id": "c507ed81-2eae-4a29-b054-adde3a7ff012",
               "version": 1
             },
             {
               "item_key": "item-2",
               "operation": "update_requirement",
               "target_type": "requirement",
-              "target_id": "accad7e4-e336-4144-94d9-99b2549ea5bd",
+              "target_id": "5df0b7db-3492-4b89-90f6-973374b0451e",
               "version": 4
             },
             {
               "item_key": "item-3",
               "operation": "create_task",
               "target_type": "task",
-              "target_id": "9786616d-cbe2-4ea5-b83d-fd204a157d29",
+              "target_id": "02ff7dd5-9afb-47ab-a32c-172207988799",
               "version": 1
             }
           ],
@@ -786,8 +786,8 @@
             "excluded": 2,
             "total": 3
           },
-          "completed_at": "2026-12-05T20:14:02+00:00",
-          "undo_deadline": "2026-12-06T20:14:02+00:00",
+          "completed_at": "2026-12-12T15:43:27+00:00",
+          "undo_deadline": "2026-12-13T15:43:27+00:00",
           "undo_window_hours": 24
         }
       },

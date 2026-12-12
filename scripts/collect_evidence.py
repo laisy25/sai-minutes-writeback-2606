@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import platform
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -296,7 +297,10 @@ def main() -> int:
 
         engine = create_engine(pg_dsn)
         with engine.connect() as conn:
-            env_lines.append(f"postgres: {conn.execute(text('select version()')).scalar()}")
+            raw_version = conn.execute(text("select version()")).scalar() or ""
+        # 只记主版本（PostgreSQL 16）：补丁号与本单行为无关，写进证据只会制造噪音
+        major = re.match(r"(PostgreSQL \d+)", raw_version)
+        env_lines.append(f"postgres: {major.group(1) if major else raw_version}")
         engine.dispose()
 
         log_lines = [f"# alembic on {pg_dsn}"]
@@ -339,6 +343,29 @@ def main() -> int:
     else:
         notes.append("- 迁移：未提供 SAI_TEST_PG_DSN，本段跳过")
 
+    # ---------------- oracle 循环：任意输入 → 标准答案可复算 ----------------
+    oracle_lines = [f"# oracle 循环（{started}）", ""]
+    oracle_env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
+    oracle_runs = [(["--cases", "24", "--seed", "20261206"], "24 组 / seed 20261206"),
+                   (["--cases", "16", "--seed", "7"], "16 组 / seed 7")]
+    oracle_ok = True
+    oracle_tails = []
+    for argv, label in oracle_runs:
+        proc = subprocess.run(
+            [sys.executable, "scripts/oracle_loop.py", *argv],
+            cwd=ROOT, env=oracle_env, capture_output=True, text=True, encoding="utf-8",
+        )
+        tail = [line for line in (proc.stdout or "").strip().splitlines() if line.strip()][-1:]
+        oracle_tails.append(tail[0] if tail else "(无输出)")
+        oracle_lines.append(f"$ python scripts/oracle_loop.py {' '.join(argv)}   # {label}")
+        oracle_lines.append(f"exit={proc.returncode}")
+        oracle_lines.append((proc.stdout or "") + (proc.stderr or ""))
+        oracle_ok = oracle_ok and proc.returncode == 0
+    EVIDENCE.joinpath("oracle_loop.txt").write_text(
+        "\n".join(oracle_lines) + "\n", encoding="utf-8", newline="\n"
+    )
+    notes.append("- oracle 循环：" + "；".join(oracle_tails))
+
     EVIDENCE.joinpath("environment.txt").write_text(
         "\n".join(env_lines) + "\n", encoding="utf-8", newline="\n"
     )
@@ -346,6 +373,9 @@ def main() -> int:
 
     print("\n".join(notes))
     print(f"\nscenario.json / environment.txt / summary.txt 已写入 {EVIDENCE}")
+    if not oracle_ok:
+        print("❌ oracle 循环有未吻合的组，见 evidence/oracle_loop.txt")
+        return 1
     return 0
 
 

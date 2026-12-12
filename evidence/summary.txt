@@ -1,4 +1,4 @@
-# 证据摘要（2026-12-05T20:14:01+00:00）
+# 证据摘要（2026-12-12T15:43:26+00:00）
 
 - AC4：未确认写回 → 409 REVIEW_REQUIRED，CRM 收单 0 组
 - AC1：三次提交，CRM 只收到 1 组请求（批次含 5 项），待办 2 条、去重键唯一
@@ -7,3 +7,4 @@
 - AC3b：把时钟推到 24 小时后 → 409 UNDO_WINDOW_EXPIRED，数据保持写回后的值
 - 取消勾选：item-4/item-5 不写 CRM，日志里留 excluded 记号
 - 迁移：真实 PostgreSQL 上 upgrade head / downgrade base 往返，唯一索引存在
+- oracle 循环：24/24 cases matched the oracle (seed=20261206)；16/16 cases matched the oracle (seed=7)

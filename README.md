@@ -36,7 +36,7 @@ python scripts/smoke_live.py --base-url http://127.0.0.1:8123 --seed var/seed.js
 ## 测试
 
 ```bash
-python -m pytest                 # 38 passed
+python -m pytest                 # 38 passed，退出码 0
 ```
 
 - 行为用例跑在 SQLite 上（每个用例一套干净库）；
@@ -45,15 +45,45 @@ python -m pytest                 # 38 passed
   没有 `SAI_TEST_PG_DSN` 时这三个用例自动跳过：
   `export SAI_TEST_PG_DSN=postgresql+psycopg://postgres@127.0.0.1:5432/sai`。
 
+`python scripts/record_tests.py` 会把完整输出（含退出码与 PostgreSQL DSN 是否设置）
+写进 `evidence/tests.txt`，本机最近一次是 `38 passed, 8 warnings`、退出码 0。
+
+## 验证：任意输入 → 标准答案可复算
+
+固定用例只能证明「这五个条目」对。为了证明换成任意预览也对，`scripts/oracle_loop.py`
+按输入规格生成随机场景，然后**先用输入与写回前快照独立算出标准答案**，再去核对实现：
+
+| 随机维度 | 取值 |
+| --- | --- |
+| 条目 | 1–6 条，建拜访 / 建待办可重复，同一对象最多更新一次 |
+| 取消勾选 | 0–2 条（按 item_key） |
+| 故障注入 | 0–2 条，随机落在会写回的条目上 |
+| CRM 批量能力 | `SAI_CRM_BATCH_ENABLED` 1 / 0 各半 |
+
+标准答案覆盖：响应里的 `status` / `written` / `failed` / `excluded` / `counts`；
+CRM 收单组数与每组的 `item_keys`（批量 1 组，逐项则每条 1 组）；
+CRM 库内实际状态（需求三字段与 version、联系人 role、待办标题与拜访条数）；
+同一 `preview_id` 二次提交不新增请求且响应一致；失败项重试只发失败项；
+撤销后 update 字段回到写回前快照、新建对象软删除、且不再打 CRM。
+
+```bash
+python scripts/oracle_loop.py                        # 12 组，退出码 0
+python scripts/oracle_loop.py --cases 24 --seed 20261206   # 24/24 matched
+```
+
+最近一次：`24/24 cases matched the oracle (seed=20261206)` 与
+`16/16 cases matched the oracle (seed=7)`，两次退出码 0（`evidence/oracle_loop.txt`）。
+
 证据在 `evidence/`：
 
 | 文件 | 内容 |
 | --- | --- |
-| `tests.txt` | `python -m pytest` 完整输出（38 passed） |
+| `tests.txt` | `python -m pytest` 完整输出（38 passed，含退出码） |
 | `scenario.json` | 四条验收的请求/响应对照、CRM 桩收单记录、逐项日志 |
+| `oracle_loop.txt` | 24+16 组随机输入的标准答案复算结果 |
 | `live_smoke.txt` | 真起 uvicorn 后的 HTTP 冒烟（幂等、409 闸门） |
-| `migration.log` | PostgreSQL 16.9 上 upgrade/downgrade 输出与迁移后索引 |
-| `environment.txt` | Python/依赖/PostgreSQL 版本 |
+| `migration.log` | PostgreSQL 16 上 upgrade/downgrade 输出与迁移后索引 |
+| `environment.txt` | Python/依赖/PostgreSQL 主版本 |
 
 ## 数据表
 
@@ -130,5 +160,5 @@ app/
   services/review.py     ensure_approved / 确认
 alembic/versions/20261206_0001_sai_writeback.py
 tests/                38 条用例，四个 AC 各成一组
-scripts/              seed_demo / smoke_live / collect_evidence / record_tests
+scripts/              seed_demo / smoke_live / collect_evidence / record_tests / oracle_loop
 ```
