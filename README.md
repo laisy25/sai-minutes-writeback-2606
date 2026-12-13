@@ -93,7 +93,7 @@ CI 需要一套托管 runner + PG service，属于集成阶段的决定，本单
 
 | 文件 | 内容 |
 | --- | --- |
-| `tests.txt` | `python -m pytest` 完整输出（41 passed，含 PostgreSQL 16.2 版本与退出码） |
+| `tests.txt` | `python -m pytest` 完整输出（44 passed，含 PostgreSQL 16.9 版本与退出码） |
 | `scenario.json` | 四条验收的请求/响应对照、CRM 桩收单记录、逐项日志 |
 | `migration.log` | PostgreSQL 16 上 `alembic upgrade head` / `downgrade base` 输出与迁移后索引 |
 | `oracle_loop.txt` | 24+16 组随机输入的标准答案复算结果 |
