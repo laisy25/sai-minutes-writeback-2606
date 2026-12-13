@@ -41,6 +41,9 @@ class CrmItem(BaseModel):
     payload: dict[str, Any] = Field(default_factory=dict)
     dedupe_key: str | None = None
     actor_id: str = "system"
+    # 多租户必需：HTTP 传输和进程内传输要带同一组 org/site，否则换真 CRM 会跨租户写错地方
+    org_id: str = "org-demo"
+    site_id: str = "site-demo"
 
 
 class CrmBatchRequest(BaseModel):
@@ -52,6 +55,8 @@ class CrmSingleRequest(BaseModel):
     idempotency_key: str | None = None
     payload: dict[str, Any] = Field(default_factory=dict)
     actor_id: str = "system"
+    org_id: str = "org-demo"
+    site_id: str = "site-demo"
 
 
 class FaultRequest(BaseModel):

@@ -23,6 +23,8 @@ def _single(db: Session, *, operation: str, target_id: str | None, body: CrmSing
         "payload": body.payload,
         "dedupe_key": body.idempotency_key,
         "actor_id": body.actor_id,
+        "org_id": body.org_id,
+        "site_id": body.site_id,
     }
     try:
         out = crm_stub.handle_single(db, item, path=path)

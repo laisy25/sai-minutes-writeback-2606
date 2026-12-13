@@ -62,6 +62,13 @@ class WritebackBusy(BusinessError):
     code = "WRITEBACK_IN_PROGRESS"
 
 
+class PreviewAlreadyUndone(BusinessError):
+    """撤销过的预览不能再写回：要重新生成预览（否则会对着已软删的对象重放）。"""
+
+    status_code = 409
+    code = "PREVIEW_ALREADY_UNDONE"
+
+
 class CrmUnavailable(BusinessError):
     status_code = 502
     code = "CRM_UNAVAILABLE"

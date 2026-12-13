@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from app import clock
+from app.db import get_session_factory
 from app.models import CrmContact, CrmRequirement, CrmTask, CrmVisit, SaiMinutesTask, SaiWritebackRun
 from tests.helpers import (
     confirm,
@@ -153,3 +154,56 @@ def test_undo_after_partial_writeback_reverts_only_what_was_written(client):
     assert [item["item_key"] for item in body["reverted"]] == ["item-1", "item-2", "item-4", "item-5"]
     assert row(CrmRequirement, ids["requirement_id"]).budget_cents == 500_000
     assert row(SaiMinutesTask, ids["task_id"]).status == "undone"
+
+
+def test_writeback_after_undo_is_rejected_with_409(client):
+    """撤销后同一 preview_id 不能再写回（需重新生成预览），也不能假装成功回放。"""
+    ids, _ = _written(client)
+    assert undo(client, ids).status_code == 200
+
+    again = writeback(client, ids)
+
+    assert again.status_code == 409, again.text
+    body = again.json()
+    assert body["code"] == "PREVIEW_ALREADY_UNDONE"
+    assert body["detail"]["status"] == "undone"
+    assert body["detail"]["preview_id"] == ids["preview_id"]
+    # 没有再打 CRM，任务也仍停在 undone
+    assert len(crm_request_logs()) == 1, "已撤销的预览又打了一次 CRM"
+    assert row(SaiMinutesTask, ids["task_id"]).status == "undone"
+
+
+def test_undo_without_preview_id_ignores_a_newer_inflight_run(client):
+    """不带 preview_id 的撤销要挑最近一次**已完成**的执行，不能挑到进行中的那条。
+
+    PostgreSQL 的 `order by completed_at desc` 默认 NULLS FIRST，进行中的执行（completed_at 为空）
+    会排到已完成的前面，于是撤销会被误判成「还没写回完成」。
+    """
+    ids, _ = _written(client)
+
+    session = get_session_factory()()
+    try:
+        session.add(
+            SaiWritebackRun(
+                preview_id="preview-inflight",
+                task_id=ids["task_id"],
+                visit_id=ids["visit_id"],
+                status="writing",
+                attempts=1,
+                total_items=5,
+                created_by="sales-002",
+            )
+        )
+        session.commit()
+    finally:
+        session.close()
+
+    resp = client.post(
+        f"/api/sai/visits/{ids['visit_id']}/minutes/{ids['task_id']}/writeback/undo",
+        json={"reason": "不带 preview_id 的撤销"},
+    )
+
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["preview_id"] == ids["preview_id"]
+    assert body["status"] == "undone"

@@ -1,8 +1,8 @@
-collected_at: 2026-12-13T01:54:25+00:00
+collected_at: 2026-12-13T02:14:11+00:00
 python: 3.14.0 (Windows-11-10.0.26300-SP0)
 fastapi: 0.141.1
 sqlalchemy: 2.1.9
 pydantic: 2.13.5
-app database: postgresql+psycopg://postgres@127.0.0.1:5432/sai_evidence
+app database: postgresql+psycopg://postgres@127.0.0.1:55461/sai_evidence
 crm batch enabled: 1
 postgres: PostgreSQL 16

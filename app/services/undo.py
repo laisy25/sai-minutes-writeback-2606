@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from app import clock
 from app.config import get_settings
-from app.errors import AlreadyUndone, BusinessError, NothingToUndo, UndoWindowExpired
+from app.errors import AlreadyUndone, NothingToUndo, UndoWindowExpired
 from app.models import (
     CrmContact,
     CrmRequirement,
@@ -43,7 +43,12 @@ def _find_run(session: Session, task_id: str, preview_id: str | None) -> SaiWrit
     stmt = select(SaiWritebackRun).where(SaiWritebackRun.task_id == task_id)
     if preview_id:
         stmt = stmt.where(SaiWritebackRun.preview_id == preview_id)
-    stmt = stmt.order_by(SaiWritebackRun.completed_at.desc())
+    # 已完成的排前面：PostgreSQL 的 desc 默认 NULLS FIRST，进行中的执行（completed_at 为空）
+    # 会盖住刚写完的那条，撤销就会被误判成「还没写回完成」。
+    stmt = stmt.order_by(
+        SaiWritebackRun.completed_at.desc().nulls_last(),
+        SaiWritebackRun.created_at.desc(),
+    )
     return session.scalar(stmt)
 
 
@@ -185,9 +190,3 @@ def _mark_skipped(log, note: str, now) -> None:
     log.undone = True
     log.undone_at = now
     log.error_code = log.error_code or "SKIPPED_ON_UNDO"
-
-
-def guard_writeback_allowed(session: Session, run: SaiWritebackRun) -> None:
-    """占位：撤回后的再次写回需要新预览，本单不允许直接复用旧 preview_id。"""
-    if run.status in {"undone", "undone_with_conflicts"}:
-        raise BusinessError("已撤销的预览不能再次写回，请重新生成预览", status_code=409)

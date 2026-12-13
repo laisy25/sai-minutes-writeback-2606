@@ -89,6 +89,9 @@ class HttpCrmTransport:
             "payload": call.payload,
             "dedupe_key": call.dedupe_key,
             "actor_id": call.actor_id,
+            # 与进程内传输保持一致：租户列一起带过去
+            "org_id": call.org_id,
+            "site_id": call.site_id,
         }
         resp = self._request(method, path.format(target_id=call.target_id), body)
         if resp.status_code >= 500:

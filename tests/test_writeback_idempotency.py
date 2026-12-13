@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from sqlalchemy import inspect, select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
 from app import clock
 from app.db import get_engine, get_session_factory
@@ -140,6 +142,32 @@ def test_resume_after_crash_writes_only_remaining_items(client):
     requests = crm_request_logs()
     assert len(requests) == 1
     assert requests[0].item_keys == ["item-4", "item-5"], "已成功的项被重复写了一次"
+
+
+def test_concurrent_duplicate_submission_returns_409_writeback_in_progress(client, monkeypatch):
+    """并发：插入执行记录时被唯一索引挡下，且对手还没写完成 → 409，不能假装成功也不能 500。"""
+    ids = seed_scenario()
+    confirm(client, ids["preview_id"])
+
+    original_commit = Session.commit
+    state = {"raised": False}
+
+    def flaky_commit(self):
+        if not state["raised"]:
+            state["raised"] = True
+            raise IntegrityError("insert into sai_writeback_runs", {}, Exception("duplicate key value"))
+        return original_commit(self)
+
+    monkeypatch.setattr(Session, "commit", flaky_commit)
+    resp = writeback(client, ids)
+    monkeypatch.undo()
+
+    assert resp.status_code == 409, resp.text
+    body = resp.json()
+    assert body["code"] == "WRITEBACK_IN_PROGRESS"
+    assert body["detail"]["preview_id"] == ids["preview_id"]
+    # 抢输的那一方一个 CRM 请求都不发
+    assert crm_request_logs() == []
 
 
 def test_excluded_items_are_not_written_but_stay_in_the_log(client):

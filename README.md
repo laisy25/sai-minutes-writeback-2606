@@ -39,7 +39,8 @@ uvicorn app.main:app --port 8080
 演示数据（虚构企业，不含任何真实信息）：
 
 ```bash
-python scripts/seed_demo.py --out var/seed.json
+python scripts/seed_demo.py --out var/seed.json            # 一组（demo 用）
+python scripts/seed_demo.py --count 3 --out var/seed.json  # 三组（冒烟用：AC1 / AC2 / AC3 各一组）
 uvicorn app.main:app --port 8123 &
 python scripts/smoke_live.py --base-url http://127.0.0.1:8123 --seed var/seed.json
 ```
@@ -56,17 +57,37 @@ psql -h 127.0.0.1 -U postgres -c "create database sai_migrate"
 
 export SAI_TEST_DATABASE_URL=postgresql+psycopg://postgres@127.0.0.1:5432/sai_behave
 export SAI_TEST_PG_DSN=postgresql+psycopg://postgres@127.0.0.1:5432/sai_migrate
-python -m pytest                 # 41 passed，退出码 0
+python -m pytest                 # 44 passed，退出码 0
 ```
 
-- 41 条用例：四条验收各成一组，另有 CRM 桩契约、崩溃续写、取消勾选、
-  审计列/JSONB/PostgreSQL 16 版本核对；
+- 44 条用例：四条验收各成一组，另有 CRM 桩契约、崩溃续写、并发抢跑、取消勾选、
+  撤销后禁止重放、迁移往返、审计列/JSONB/PostgreSQL 16 版本核对；
 - 用例顺序由 `pytest-randomly` 打乱，所以「全绿」不是依赖固定执行顺序；
 - 环境变量缺失时直接报错，不会静默跳过（跳过会让「真跑过 PG」变成空话）。
 
 `python scripts/record_tests.py` 把完整输出、两个库的 `server_version`、退出码写进
-`evidence/tests.txt`。本机最近一次：`41 passed, 8 warnings`，退出码 0，
-两个库都是 `PostgreSQL 16.2, compiled by Visual C++ build 1937, 64-bit`。
+`evidence/tests.txt`。本机最近一次（本轮复跑，PostgreSQL 16.9）：`44 passed, 2 warnings`，
+退出码 0，两个库都是 `PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit`。
+
+### 持续集成
+
+仓库**没有配置 CI**（没有 `.github/workflows`、也没有接任何 SaaS CI）：所有测试与证据
+都是本机临时 PostgreSQL 16 实例上跑出来的，结果在 `evidence/` 里，谁都能按上面两条命令复跑。
+CI 需要一套托管 runner + PG service，属于集成阶段的决定，本单没有擅自加一个从未跑绿的流水线。
+
+## 错误码
+
+| 场景 | HTTP | code |
+| --- | --- | --- |
+| 未完成复核确认 | 409 | `REVIEW_REQUIRED` |
+| 同一预览并发写回中 | 409 | `WRITEBACK_IN_PROGRESS` |
+| 已撤销的预览再次写回 | 409 | `PREVIEW_ALREADY_UNDONE` |
+| 撤销超过 24 小时窗口 | 409 | `UNDO_WINDOW_EXPIRED` |
+| 重复撤销 | 409 | `ALREADY_UNDONE` |
+| 没有可撤销的写回 / 没有失败项可重试 | 409 | `NOTHING_TO_UNDO` / `NOTHING_TO_RETRY` |
+| 条目不在预览里 / 重试非失败项 | 422 | `VALIDATION_FAILED` |
+| 预览或任务不存在 | 404 | `NOT_FOUND` |
+| CRM 不可达 | 502 | `CRM_UNAVAILABLE` |
 
 ## 证据
 
@@ -76,7 +97,7 @@ python -m pytest                 # 41 passed，退出码 0
 | `scenario.json` | 四条验收的请求/响应对照、CRM 桩收单记录、逐项日志 |
 | `migration.log` | PostgreSQL 16 上 `alembic upgrade head` / `downgrade base` 输出与迁移后索引 |
 | `oracle_loop.txt` | 24+16 组随机输入的标准答案复算结果 |
-| `live_smoke.txt` | 真起 uvicorn 后的 HTTP 冒烟（幂等、409 闸门） |
+| `live_smoke.txt` | 真起 uvicorn 后的 HTTP 冒烟：AC4 闸门、AC1 幂等、AC2 部分写回 + 单条重试、AC3 撤销与撤销后禁写（超窗口 409 走不到，由用例覆盖） |
 | `environment.txt` | Python/依赖/PostgreSQL 主版本 |
 | `summary.txt` | 人读版结论摘要 |
 
@@ -126,8 +147,8 @@ python scripts/oracle_loop.py --cases 24 --seed 20261206   # 24/24 matched
 
 **一、幂等落在数据库，不落在内存。** `sai_writeback_runs.preview_id` 是唯一索引：首次提交插入执行记录，
 重复提交先查记录直接回放 `response`（响应头 `X-Idempotent-Replay: true`）；并发下两个请求同时插入，
-唯一索引把后者挡住，捕获 `IntegrityError` 后按重放返回。待办另有 `crm_tasks.dedupe_key`（`sai:{preview_id}:{item_key}`）唯一，
-即使批量接口重发也只会有一条待办。
+唯一索引把后者挡住：对手还没写完成就返回 409 `WRITEBACK_IN_PROGRESS`，已经完成则按重放返回。
+待办另有 `crm_tasks.dedupe_key`（`sai:{preview_id}:{item_key}`）唯一，即使批量接口重发也只会有一条待办。
 
 **二、部分失败不回滚。** 每一项写完立刻落一条日志并 commit，再发下一次 CRM 调用。批量入口在 CRM 侧逐项开
 SAVEPOINT：第 3 项失败只回滚第 3 项，前 2 项已经落库。整体状态置 `partially_written`，响应带
@@ -136,6 +157,8 @@ SAVEPOINT：第 3 项失败只回滚第 3 项，前 2 项已经落库。整体�
 **三、撤销照日志反向执行。** 新建对象（拜访、待办）软删除；更新对象（需求、联系人角色）恢复 `before` 快照。
 update 前先比 `after.version` 与当前 `version`：不一致说明写回之后有人改过，跳过该项并在响应 `skipped` 里点名，
 不覆盖别人的改动。窗口 24 小时由 `completed_at + SAI_UNDO_WINDOW_HOURS` 判定，超出返回 409 `UNDO_WINDOW_EXPIRED`。
+撤销是终态：同一 `preview_id` 之后再提交写回会被 `guard_writeback_allowed()` 挡成 409 `PREVIEW_ALREADY_UNDONE`，
+而不是回放一份已经失效的结果（撤销已把新建对象软删、把字段退回旧值）。
 
 **四、复核闸门在写回之前。** `ensure_approved()` 只读审批表：L1 要求 `(preview_id, L1)` 记录为 approved
 且审批人就是预览发起人；不满足返回 409 `REVIEW_REQUIRED`，一次 CRM 请求都不会发出去。
@@ -168,7 +191,8 @@ L2 需要主管审批，本单只判断不实现 UI。
 ## 边界
 
 - 不实现纪要抽取、复核审批 UI、CRM 读模型同步、微信通知；
-- 撤销后同一 `preview_id` 不能再次写回（需重新生成预览），`guard_writeback_allowed()` 留了这个判断；
+- 撤销后同一 `preview_id` 不能再次写回（409 `PREVIEW_ALREADY_UNDONE`，需重新生成预览），
+  由 `app/services/writeback.py::guard_writeback_allowed()` 在执行器入口强制；
 - 批量接口的「事务」是按项 SAVEPOINT，不是整组一个长事务 —— 这正是本单要求的部分成功语义；
 - 只支持 PostgreSQL 16：本单技术约定指定的数据库，未提供 SQLite/MySQL 兼容分支。
 
@@ -184,7 +208,7 @@ app/
   services/crm_stub.py   桩实现（SAVEPOINT 逐项提交 + 收单记录）
   services/review.py     ensure_approved / 确认
 alembic/versions/20261206_0001_sai_writeback.py
-tests/                41 条用例，四条验收各成一组
+tests/                44 条用例，四条验收各成一组
 scripts/              seed_demo / smoke_live / collect_evidence / record_tests / oracle_loop
 docker-compose.yml    postgres:16
 ```

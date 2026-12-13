@@ -1,8 +1,6 @@
-# 真 HTTP 冒烟（2026-12-13T01:55:14+00:00）
+# 真 HTTP 冒烟（2026-12-13T02:13:19+00:00）
 base_url = http://127.0.0.1:8123
-visit_id = e9eab9ee-6ce1-47c1-ab2a-337aefc462cc
-task_id = 0b87f4e7-e8e1-44fe-86d1-20df366b91c0
-preview_id = bb9bb574-5c8f-4cd3-bfef-8d00c697c21f
+seed_scenarios = 3
 
 ## GET /healthz
 {
@@ -10,6 +8,9 @@ preview_id = bb9bb574-5c8f-4cd3-bfef-8d00c697c21f
   "service": "sai-minutes-writeback"
 }
 
+visit_id = 92353339-464c-46f8-85ac-f5b5e35dcb57
+task_id = 816d0fdb-3d4b-4b21-bf32-ed152aca1b72
+preview_id = f6bb9d89-b96c-407f-be75-7fa345070fa6
 
 ## AC4 未确认直接写回
 {
@@ -18,7 +19,7 @@ preview_id = bb9bb574-5c8f-4cd3-bfef-8d00c697c21f
     "code": "REVIEW_REQUIRED",
     "message": "未完成复核确认，不能写回",
     "detail": {
-      "preview_id": "bb9bb574-5c8f-4cd3-bfef-8d00c697c21f",
+      "preview_id": "f6bb9d89-b96c-407f-be75-7fa345070fa6",
       "required_level": "L1",
       "approval_status": null,
       "approver_id": null,
@@ -30,12 +31,12 @@ preview_id = bb9bb574-5c8f-4cd3-bfef-8d00c697c21f
 
 ## POST /previews/{id}/confirm
 {
-  "preview_id": "bb9bb574-5c8f-4cd3-bfef-8d00c697c21f",
-  "task_id": "0b87f4e7-e8e1-44fe-86d1-20df366b91c0",
+  "preview_id": "f6bb9d89-b96c-407f-be75-7fa345070fa6",
+  "task_id": "816d0fdb-3d4b-4b21-bf32-ed152aca1b72",
   "level": "L1",
   "status": "approved",
   "approver_id": "sales-001",
-  "decided_at": "2026-12-13T01:55:14.563122+00:00"
+  "decided_at": "2026-12-13T02:13:19.703076+00:00"
 }
 
 
@@ -43,10 +44,10 @@ preview_id = bb9bb574-5c8f-4cd3-bfef-8d00c697c21f
 {
   "status": 200,
   "body": {
-    "preview_id": "bb9bb574-5c8f-4cd3-bfef-8d00c697c21f",
-    "run_id": "b613b005-868c-4e19-bca5-1da1e10287e0",
-    "task_id": "0b87f4e7-e8e1-44fe-86d1-20df366b91c0",
-    "visit_id": "e9eab9ee-6ce1-47c1-ab2a-337aefc462cc",
+    "preview_id": "f6bb9d89-b96c-407f-be75-7fa345070fa6",
+    "run_id": "fabd4697-d3da-493e-b440-f951d06e7f3c",
+    "task_id": "816d0fdb-3d4b-4b21-bf32-ed152aca1b72",
+    "visit_id": "92353339-464c-46f8-85ac-f5b5e35dcb57",
     "status": "written_back",
     "task_status": "written_back",
     "crm_mode": "batch",
@@ -56,35 +57,35 @@ preview_id = bb9bb574-5c8f-4cd3-bfef-8d00c697c21f
         "item_key": "item-1",
         "operation": "create_visit",
         "target_type": "visit",
-        "target_id": "d8b87a06-59b8-4776-b36e-f86646086542",
+        "target_id": "3caf59c5-c93c-4edd-97ce-4511e3abdfee",
         "version": 1
       },
       {
         "item_key": "item-2",
         "operation": "update_requirement",
         "target_type": "requirement",
-        "target_id": "f99744a8-6823-43f9-9a83-844f26b23c9a",
+        "target_id": "c31371ee-1d89-4625-8896-4a98cc8f9926",
         "version": 4
       },
       {
         "item_key": "item-3",
         "operation": "create_task",
         "target_type": "task",
-        "target_id": "50ad5222-e475-4e38-bb26-3cf1063bbf5e",
+        "target_id": "b47f7c8f-c87f-4e6a-95d7-b09c66bc25bb",
         "version": 1
       },
       {
         "item_key": "item-4",
         "operation": "update_contact_role",
         "target_type": "contact",
-        "target_id": "2e33fa26-9bff-4376-8394-6ed68d7c6acb",
+        "target_id": "f3873314-c8bb-4058-8e83-c63a9fdb16db",
         "version": 3
       },
       {
         "item_key": "item-5",
         "operation": "create_task",
         "target_type": "task",
-        "target_id": "d2225dcd-06ee-45b4-833d-f66517b9bea1",
+        "target_id": "a0bd6cce-12db-4416-9531-c83feb5980da",
         "version": 1
       }
     ],
@@ -96,8 +97,8 @@ preview_id = bb9bb574-5c8f-4cd3-bfef-8d00c697c21f
       "excluded": 0,
       "total": 5
     },
-    "completed_at": "2026-12-13T01:55:14+00:00",
-    "undo_deadline": "2026-12-14T01:55:14+00:00",
+    "completed_at": "2026-12-13T02:13:19+00:00",
+    "undo_deadline": "2026-12-14T02:13:19+00:00",
     "undo_window_hours": 24
   }
 }
@@ -147,31 +148,31 @@ preview_id = bb9bb574-5c8f-4cd3-bfef-8d00c697c21f
     "item_key": "item-1",
     "operation": "create_visit",
     "status": "succeeded",
-    "target_id": "d8b87a06-59b8-4776-b36e-f86646086542"
+    "target_id": "3caf59c5-c93c-4edd-97ce-4511e3abdfee"
   },
   {
     "item_key": "item-2",
     "operation": "update_requirement",
     "status": "succeeded",
-    "target_id": "f99744a8-6823-43f9-9a83-844f26b23c9a"
+    "target_id": "c31371ee-1d89-4625-8896-4a98cc8f9926"
   },
   {
     "item_key": "item-3",
     "operation": "create_task",
     "status": "succeeded",
-    "target_id": "50ad5222-e475-4e38-bb26-3cf1063bbf5e"
+    "target_id": "b47f7c8f-c87f-4e6a-95d7-b09c66bc25bb"
   },
   {
     "item_key": "item-4",
     "operation": "update_contact_role",
     "status": "succeeded",
-    "target_id": "2e33fa26-9bff-4376-8394-6ed68d7c6acb"
+    "target_id": "f3873314-c8bb-4058-8e83-c63a9fdb16db"
   },
   {
     "item_key": "item-5",
     "operation": "create_task",
     "status": "succeeded",
-    "target_id": "d2225dcd-06ee-45b4-833d-f66517b9bea1"
+    "target_id": "a0bd6cce-12db-4416-9531-c83feb5980da"
   }
 ]
 
@@ -179,5 +180,123 @@ preview_id = bb9bb574-5c8f-4cd3-bfef-8d00c697c21f
 ## 任务状态
 {
   "task_status": "written_back"
+}
+
+
+## AC2 注入 item-3 失败
+{
+  "faults": {
+    "item-3": {
+      "code": "CRM_VALIDATION_FAILED",
+      "message": "待办缺少责任人 userId"
+    }
+  }
+}
+
+
+## AC2 部分写回
+{
+  "status": 200,
+  "run_status": "partially_written",
+  "counts": {
+    "written": 4,
+    "failed": 1,
+    "excluded": 0,
+    "total": 5
+  },
+  "written": [
+    "item-1",
+    "item-2",
+    "item-4",
+    "item-5"
+  ],
+  "failed": [
+    {
+      "item_key": "item-3",
+      "operation": "create_task",
+      "code": "CRM_VALIDATION_FAILED",
+      "message": "待办缺少责任人 userId"
+    }
+  ]
+}
+
+
+## AC2 只重试 item-3
+{
+  "status": 200,
+  "run_status": "written_back",
+  "attempts": 2,
+  "failed": [],
+  "retried": [
+    "item-3"
+  ]
+}
+
+
+## AC2 CRM 收单（最新在最前）
+{
+  "count": 3,
+  "latest": [
+    "item-3"
+  ]
+}
+
+
+## AC3 撤销前需求
+{
+  "stage": "qualified",
+  "budget_cents": 880000,
+  "version": 4
+}
+
+
+## AC3 撤销
+{
+  "status": 200,
+  "run_status": "undone",
+  "counts": {
+    "reverted": 5,
+    "skipped": 0
+  },
+  "reverted": [
+    "item-1",
+    "item-2",
+    "item-3",
+    "item-4",
+    "item-5"
+  ]
+}
+
+
+## AC3 撤销后需求
+{
+  "stage": "intake",
+  "budget_cents": 500000,
+  "demand_tags": [
+    "场地租赁"
+  ],
+  "version": 5
+}
+
+
+## AC3 撤销后再次写回
+{
+  "status": 409,
+  "body": {
+    "code": "PREVIEW_ALREADY_UNDONE",
+    "message": "该预览已撤销，不能再次写回；请重新生成预览",
+    "detail": {
+      "preview_id": "d7ae70c7-cd4a-44b3-ace3-62d90100fbd5",
+      "run_id": "874638c3-5388-49a4-b207-4057487e665c",
+      "status": "undone"
+    }
+  }
+}
+
+
+## AC3b 说明
+{
+  "covered_by": "tests/test_undo.py::test_undo_after_24_hours_returns_409",
+  "why_not_here": "超窗口需要在服务进程里把时钟推过 24 小时，真 HTTP 冒烟做不到"
 }
 

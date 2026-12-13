@@ -16,13 +16,22 @@ from sqlalchemy.orm import Session
 
 from app import clock
 from app.config import get_settings
-from app.errors import BusinessError, NotFound, NothingToRetry, ValidationFailed
+from app.errors import (
+    BusinessError,
+    NotFound,
+    NothingToRetry,
+    PreviewAlreadyUndone,
+    ValidationFailed,
+    WritebackBusy,
+)
 from app.models import SaiMinutesTask, SaiWritebackLog, SaiWritebackRun
 from app.services import review
 from app.services.crm_client import CrmCall, CrmWriteClient
 from app.services.preview import get_preview, get_task, normalize_excluded, normalize_items
 
 FINAL_RUN_STATUSES = {"written_back", "partially_written", "undone", "undone_with_conflicts"}
+# 撤销是终态：同一 preview_id 不能再写回，要重新生成预览
+UNDONE_STATUSES = {"undone", "undone_with_conflicts"}
 TARGET_TYPES = {
     "create_visit": "visit",
     "update_requirement": "requirement",
@@ -173,6 +182,19 @@ def _finalize(session: Session, run: SaiWritebackRun, task: SaiMinutesTask) -> d
     return body
 
 
+def guard_writeback_allowed(run: SaiWritebackRun) -> None:
+    """撤销之后同一 preview_id 不能再写回：需重新生成预览。
+
+    撤销已经把本次新建的对象软删、把 update 回退到旧值，再「重放」只会返回一份
+    早已失效的结果，所以这里直接 409，而不是假装成功。
+    """
+    if run.status in UNDONE_STATUSES:
+        raise PreviewAlreadyUndone(
+            "该预览已撤销，不能再次写回；请重新生成预览",
+            detail={"preview_id": run.preview_id, "run_id": run.id, "status": run.status},
+        )
+
+
 def execute_writeback(
     session: Session,
     *,
@@ -194,9 +216,11 @@ def execute_writeback(
 
     run = session.scalar(select(SaiWritebackRun).where(SaiWritebackRun.preview_id == preview.id))
 
-    if run is not None and run.status in FINAL_RUN_STATUSES:
-        # 同一 preview_id 重复提交：直接回放首次结果，不再碰 CRM
-        return {**build_body(session, run, task), "replayed": True}, True
+    if run is not None:
+        guard_writeback_allowed(run)
+        if run.status in FINAL_RUN_STATUSES:
+            # 同一 preview_id 重复提交：直接回放首次结果，不再碰 CRM
+            return {**build_body(session, run, task), "replayed": True}, True
 
     if run is None:
         run = SaiWritebackRun(
@@ -218,9 +242,11 @@ def execute_writeback(
             session.rollback()
             run = session.scalar(select(SaiWritebackRun).where(SaiWritebackRun.preview_id == preview.id))
             if run is None or run.status not in FINAL_RUN_STATUSES:
-                raise BusinessError(
-                    "同一预览正在写回中", detail={"preview_id": preview.id}, status_code=409
+                raise WritebackBusy(
+                    "同一预览正在写回中，请稍后重试",
+                    detail={"preview_id": preview.id},
                 ) from None
+            guard_writeback_allowed(run)
             return {**build_body(session, run, task), "replayed": True}, True
     else:
         # 上次执行中断（进程挂了/CRM 超时）：续写没有成功日志的条目

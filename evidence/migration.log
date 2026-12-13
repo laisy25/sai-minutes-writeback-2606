@@ -1,4 +1,4 @@
-# alembic on postgresql+psycopg://postgres@127.0.0.1:5432/sai_migrate
+# alembic on postgresql+psycopg://postgres@127.0.0.1:55461/sai_migrate
 
 $ alembic downgrade base
 exit=0
