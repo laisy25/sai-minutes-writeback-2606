@@ -1,9 +1,15 @@
-"""数据库连接与会话。"""
+"""数据库连接与会话。
+
+本单统一使用 PostgreSQL 16（技术约定里指定的唯一数据库）：
+- 连接串只从环境变量 `SAI_DATABASE_URL` 读，代码里不写死任何地址或口令；
+- 引擎带 pool_pre_ping，避免长连接被中间网关掐断后第一次查询失败；
+- 生产用 `alembic upgrade head` 建表，演示/测试用 `create_all()`。
+"""
 from __future__ import annotations
 
 from collections.abc import Iterator
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import create_engine
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -17,19 +23,17 @@ _session_factory: sessionmaker[Session] | None = None
 def _build_engine() -> Engine:
     settings = get_settings()
     url = settings.database_url
-    kwargs: dict = {"future": True, "pool_pre_ping": True}
-    if url.startswith("sqlite"):
-        kwargs["connect_args"] = {"check_same_thread": False}
-    engine = create_engine(url, **kwargs)
-    if url.startswith("sqlite"):
-
-        @event.listens_for(engine, "connect")
-        def _fk_on(dbapi_conn, _record):  # pragma: no cover - 连接级开关
-            cur = dbapi_conn.cursor()
-            cur.execute("PRAGMA foreign_keys=ON")
-            cur.close()
-
-    return engine
+    if not url:
+        raise RuntimeError(
+            "缺少 SAI_DATABASE_URL：本单统一 PostgreSQL 16，请设置连接串，"
+            "例如 postgresql+psycopg://postgres@127.0.0.1:5432/sai"
+        )
+    if not url.startswith("postgresql"):
+        raise RuntimeError(
+            f"本单只支持 PostgreSQL 16，SAI_DATABASE_URL 是 {url!r}；"
+            "示例：postgresql+psycopg://postgres@127.0.0.1:5432/sai"
+        )
+    return create_engine(url, future=True, pool_pre_ping=True)
 
 
 def get_engine() -> Engine:

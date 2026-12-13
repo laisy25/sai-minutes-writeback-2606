@@ -7,17 +7,14 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.api import crm, sai
-from app.config import get_settings
 from app.db import create_all
 from app.errors import BusinessError
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    settings = get_settings()
-    # 演示/测试环境自动建表；生产用 alembic upgrade head
-    if settings.database_url:
-        create_all()
+    # 演示/测试环境自动建表（幂等）；生产先跑 alembic upgrade head，再启服务
+    create_all()
     yield
 
 

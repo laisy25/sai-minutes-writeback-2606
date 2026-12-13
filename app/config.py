@@ -37,7 +37,8 @@ class Settings:
 
 def get_settings() -> Settings:
     return Settings(
-        database_url=_env("SAI_DATABASE_URL", "sqlite:///./var/sai.db"),
+        # 统一 PostgreSQL 16；地址/口令只从环境变量来，代码里不留默认地址
+        database_url=_env("SAI_DATABASE_URL"),
         crm_base_url=_env("SAI_CRM_BASE_URL"),
         crm_timeout_seconds=float(_env("SAI_CRM_TIMEOUT_SECONDS", "10")),
         crm_batch_enabled=_env_flag("SAI_CRM_BATCH_ENABLED", True),

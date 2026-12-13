@@ -1,24 +1,29 @@
-# 测试证据
-collected_at: 2026-12-12T15:42:51+00:00
+# 测试证据（PostgreSQL 16 真跑）
+collected_at: 2026-12-13T01:53:54+00:00
 command: C:\Users\36315\AppData\Local\Programs\Python\Python314\python.exe -m pytest
 exit_code: 0
-postgres_dsn_set: True
+python: 3.14.0
+behavior_dsn: postgresql+psycopg://postgres@127.0.0.1:5432/sai_behave
+migration_dsn: postgresql+psycopg://postgres@127.0.0.1:5432/sai_migrate
+behavior_server: PostgreSQL 16.2, compiled by Visual C++ build 1937, 64-bit
+migration_server: PostgreSQL 16.2, compiled by Visual C++ build 1937, 64-bit
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
-Using --randomly-seed=1876693334
+Using --randomly-seed=274985192
 rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2606
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.15.1, hypothesis-6.170.28, locust-2.48.0, asyncio-1.5.0, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collected 38 items
+collected 41 items
 
-tests\test_crm_stub_batch.py ......                                      [ 15%]
-tests\test_writeback_idempotency.py ..........                           [ 42%]
-tests\test_partial_failure_retry.py ........                             [ 63%]
-tests\test_undo.py .......                                               [ 81%]
-tests\test_migration.py ...                                              [ 89%]
-tests\test_review_gate.py ....                                           [100%]
+tests\test_migration.py ...                                              [  7%]
+tests\test_crm_stub_batch.py ......                                      [ 21%]
+tests\test_writeback_idempotency.py ..........                           [ 46%]
+tests\test_partial_failure_retry.py ........                             [ 65%]
+tests\test_undo.py .......                                               [ 82%]
+tests\test_review_gate.py ....                                           [ 92%]
+tests\test_pg_stack.py ...                                               [100%]
 
 ============================== warnings summary ===============================
 ..\..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1
@@ -31,12 +36,12 @@ tests\test_review_gate.py ....                                           [100%]
 
 tests/test_migration.py::test_duplicate_preview_id_is_rejected_by_the_database
 tests/test_migration.py::test_duplicate_preview_id_is_rejected_by_the_database
-tests/test_migration.py::test_downgrade_base_removes_everything
-tests/test_migration.py::test_downgrade_base_removes_everything
 tests/test_migration.py::test_upgrade_head_creates_tables_and_unique_index
 tests/test_migration.py::test_upgrade_head_creates_tables_and_unique_index
+tests/test_migration.py::test_downgrade_base_removes_everything
+tests/test_migration.py::test_downgrade_base_removes_everything
   C:\Users\36315\AppData\Local\Programs\Python\Python314\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
     util.warn_deprecated(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 38 passed, 8 warnings in 19.38s =======================
+======================= 41 passed, 8 warnings in 23.44s =======================

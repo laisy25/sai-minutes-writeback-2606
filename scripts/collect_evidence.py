@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""跑一遍四条验收并收集证据。
+"""跑一遍四条验收并收集证据（PostgreSQL 16）。
 
 产出：
   evidence/environment.txt   运行环境（Python/依赖/PostgreSQL 版本）
@@ -22,23 +22,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
-DB_FILE = ROOT / "var" / "evidence.db"
 EVIDENCE.mkdir(exist_ok=True)
 (ROOT / "var").mkdir(exist_ok=True)
 
-os.environ.setdefault("SAI_DATABASE_URL", f"sqlite:///{DB_FILE.as_posix()}")
+os.environ.setdefault(
+    "SAI_DATABASE_URL", "postgresql+psycopg://postgres@127.0.0.1:5432/sai_evidence"
+)
+if not os.environ["SAI_DATABASE_URL"].startswith("postgresql"):
+    raise SystemExit("本单只支持 PostgreSQL 16：SAI_DATABASE_URL 必须以 postgresql 开头")
 os.environ.pop("SAI_CRM_BASE_URL", None)
 os.environ["SAI_CRM_BATCH_ENABLED"] = "1"
 sys.path.insert(0, str(ROOT))
-
-if DB_FILE.exists():
-    DB_FILE.unlink()
 
 from fastapi.testclient import TestClient  # noqa: E402
 from sqlalchemy import select, text  # noqa: E402
 
 from app import clock  # noqa: E402
-from app.db import create_all, get_engine, get_session_factory  # noqa: E402
+from app.db import create_all, drop_all, get_engine, get_session_factory  # noqa: E402
 from app.main import app  # noqa: E402
 from app.models import CrmContact, CrmRequirement, CrmTask, CrmVisit  # noqa: E402
 from app.services import crm_stub  # noqa: E402
@@ -88,6 +88,7 @@ def db_row(model, pk):
 
 
 def main() -> int:
+    drop_all()
     create_all()
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     evidence: dict = {"generated_at": started, "database_url": os.environ["SAI_DATABASE_URL"], "acs": {}}

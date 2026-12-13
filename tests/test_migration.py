@@ -1,6 +1,7 @@
-"""在真实 PostgreSQL 上跑迁移：upgrade head / 索引与唯一约束 / downgrade base。
+"""在真实 PostgreSQL 16 上跑迁移：upgrade head / 索引与唯一约束 / downgrade base。
 
-没有 SAI_TEST_PG_DSN 时跳过（CI 里由环境变量提供）。
+用独立的库（SAI_TEST_PG_DSN），与行为用例的库分开：
+迁移用例会 downgrade base，不能在行为库上跑。
 """
 from __future__ import annotations
 

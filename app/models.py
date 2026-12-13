@@ -9,7 +9,6 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
-    JSON,
     BigInteger,
     Boolean,
     DateTime,
@@ -25,8 +24,8 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 from app import clock
 
-# PG 上用 JSONB，SQLite 上退化为 JSON，两边 DDL 都是可读的
-JsonType = JSON().with_variant(postgresql.JSONB(), "postgresql")
+# PostgreSQL 16 原生 JSONB：预览条目、日志快照、运行响应都按 JSONB 存
+JsonType = postgresql.JSONB(astext_type=Text())
 
 
 def new_id() -> str:

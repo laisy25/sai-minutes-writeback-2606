@@ -1,7 +1,10 @@
 #!/usr/bin/env python
 """生成演示数据，把 id 写成 JSON（demo / 联调 / 冒烟用）。
 
-    SAI_DATABASE_URL=sqlite:///$PWD/var/demo.db python scripts/seed_demo.py --out var/seed.json
+数据落在 PostgreSQL 16 上（与生产同一个库）：
+
+    export SAI_DATABASE_URL=postgresql+psycopg://postgres@127.0.0.1:5432/sai
+    python scripts/seed_demo.py --out var/seed.json
 """
 from __future__ import annotations
 
@@ -14,7 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-os.environ.setdefault("SAI_DATABASE_URL", f"sqlite:///{(ROOT / 'var' / 'demo.db').as_posix()}")
+os.environ.setdefault(
+    "SAI_DATABASE_URL", "postgresql+psycopg://postgres@127.0.0.1:5432/sai"
+)
+if not os.environ["SAI_DATABASE_URL"].startswith("postgresql"):
+    raise SystemExit("本单只支持 PostgreSQL 16：SAI_DATABASE_URL 必须以 postgresql 开头")
 
 from app.db import create_all  # noqa: E402
 from app.services.demo_data import seed_scenario  # noqa: E402

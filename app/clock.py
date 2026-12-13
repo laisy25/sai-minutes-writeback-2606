@@ -27,7 +27,7 @@ def reset() -> None:
 
 
 def as_aware(value: datetime | None) -> datetime | None:
-    """SQLite 会把带时区的时间读成 naive；统一按 UTC 解释。"""
+    """PostgreSQL 的 timestamptz 读回来带时区；万一拿到 naive 也统一按 UTC 解释。"""
     if value is None:
         return None
     if value.tzinfo is None:

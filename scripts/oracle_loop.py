@@ -22,14 +22,18 @@ import argparse
 import os
 import random
 import sys
-import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-_TMP = tempfile.mkdtemp(prefix="sai-oracle-2606-").replace("\\", "/")
-os.environ["SAI_DATABASE_URL"] = f"sqlite:///{_TMP}/oracle.db"
+_DSN = (os.environ.get("SAI_ORACLE_DATABASE_URL") or os.environ.get("SAI_DATABASE_URL") or "").strip()
+if not _DSN.startswith("postgresql"):
+    raise SystemExit(
+        "本单只支持 PostgreSQL 16：请先 export SAI_ORACLE_DATABASE_URL="
+        "postgresql+psycopg://postgres@127.0.0.1:5432/sai_oracle"
+    )
+os.environ["SAI_DATABASE_URL"] = _DSN
 os.environ.pop("SAI_CRM_BASE_URL", None)
 os.environ["SAI_UNDO_WINDOW_HOURS"] = "24"
 
