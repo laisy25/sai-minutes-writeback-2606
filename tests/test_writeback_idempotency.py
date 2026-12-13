@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app import clock
 from app.db import get_engine, get_session_factory
-from app.models import SaiMinutesTask, SaiWritebackLog, SaiWritebackRun
+from app.models import CrmRequirement, CrmVisit, SaiMinutesTask, SaiWritebackLog, SaiWritebackRun
 from tests.helpers import (
     confirm,
     crm_request_logs,
@@ -168,6 +168,71 @@ def test_concurrent_duplicate_submission_returns_409_writeback_in_progress(clien
     assert body["detail"]["preview_id"] == ids["preview_id"]
     # 抢输的那一方一个 CRM 请求都不发
     assert crm_request_logs() == []
+
+
+def test_concurrent_duplicate_while_first_is_in_flight_returns_409(client):
+    """真实并发：先到的请求已经插入执行记录、正卡在 CRM 调用里，后到的必须 409。
+
+    上一版只覆盖了「两个请求同时插入执行记录、唯一索引挡下后到者」这一个瞬间；真实并发里
+    更常见的窗口是「执行记录已提交、CRM 还没返回」，此时后到的请求会看到 status=writing 的
+    记录，被当成崩溃续写，于是把同一组条目再写一遍（多一条拜访、version 多 bump 一次）。
+    这一版用 PostgreSQL advisory lock 把整个执行段罩住，后到的请求直接 409 且不打 CRM。
+    """
+    import threading
+
+    from app.services import writeback as writeback_service
+    from app.services.crm_client import CrmWriteClient, InProcessCrmTransport
+
+    ids = seed_scenario()
+    confirm(client, ids["preview_id"])
+    entered = threading.Event()
+    release = threading.Event()
+    holder: dict[str, str] = {}
+
+    class GateTransport(InProcessCrmTransport):
+        supports_batch = True
+
+        def submit_batch(self, calls):
+            entered.set()
+            assert release.wait(30), "先到的请求一直没被放行"
+            return super().submit_batch(calls)
+
+    def first_request():
+        session = get_session_factory()()
+        try:
+            body, _ = writeback_service.execute_writeback(
+                session,
+                visit_id=ids["visit_id"],
+                task_id=ids["task_id"],
+                preview_id=ids["preview_id"],
+                excluded_items=[],
+                actor="sales-001",
+                client=CrmWriteClient(GateTransport()),
+            )
+            holder["status"] = body["status"]
+        finally:
+            session.close()
+
+    thread = threading.Thread(target=first_request, daemon=True)
+    thread.start()
+    try:
+        assert entered.wait(20), "先到的请求没有走到 CRM"
+        resp = writeback(client, ids)
+    finally:
+        release.set()
+        thread.join(30)
+
+    assert holder.get("status") == "written_back"
+    assert resp.status_code == 409, resp.text
+    assert resp.json()["code"] == "WRITEBACK_IN_PROGRESS"
+    assert len(crm_request_logs()) == 1
+    session = get_session_factory()()
+    try:
+        assert len(list(session.scalars(select(CrmVisit)))) == 1, "并发请求把拜访写了两遍"
+        requirement = session.get(CrmRequirement, ids["requirement_id"])
+        assert requirement is not None and requirement.version == 4, "需求 version 被并发请求多 bump 了一次"
+    finally:
+        session.close()
 
 
 def test_excluded_items_are_not_written_but_stay_in_the_log(client):

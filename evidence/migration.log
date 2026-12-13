@@ -1,9 +1,10 @@
-# alembic on postgresql+psycopg://postgres@127.0.0.1:55461/sai_migrate
+# alembic on postgresql+psycopg://postgres@127.0.0.1:55471/sai_migrate
 
 $ alembic downgrade base
 exit=0
 INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
 INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 20261206_0001 -> , 纪要写回 / 撤销：11 张表
 
 
 $ alembic upgrade head

@@ -16,7 +16,7 @@ POST /api/sai/previews/{preview_id}/confirm                          复核队�
 
 | # | 验收 | 实现 | 用例 |
 | --- | --- | --- | --- |
-| 1 | 同一 `preview_id` 提交 2 次，CRM 桩只收到 1 组请求，待办不重复 | `sai_writeback_runs.preview_id` 唯一索引 + 回放首次 `response`；`crm_tasks.dedupe_key` 唯一 | `tests/test_writeback_idempotency.py` |
+| 1 | 同一 `preview_id` 提交 2 次，CRM 桩只收到 1 组请求，待办不重复 | `sai_writeback_runs.preview_id` 唯一索引 + 回放首次 `response`；执行段加 advisory lock 挡并发；`crm_tasks.dedupe_key` 唯一 | `tests/test_writeback_idempotency.py` |
 | 2 | 第 3 项失败 → `partially_written`，前 2 项成功且有日志，失败项单独重试后成功 | 逐项 commit 后再发下一项；批量入口逐项 SAVEPOINT；`/retry` 只重发失败项 | `tests/test_partial_failure_retry.py` |
 | 3 | 24 小时内撤销恢复旧值、新建待办软删除；超过 24 小时 409 | 照 `sai_writeback_logs` 反向执行；窗口 = `completed_at + 24h` | `tests/test_undo.py` |
 | 4 | 未完成复核确认直接写回 → 409 `REVIEW_REQUIRED` | `ensure_approved()` 在任何 CRM 调用之前读审批表 | `tests/test_review_gate.py` |
@@ -57,17 +57,17 @@ psql -h 127.0.0.1 -U postgres -c "create database sai_migrate"
 
 export SAI_TEST_DATABASE_URL=postgresql+psycopg://postgres@127.0.0.1:5432/sai_behave
 export SAI_TEST_PG_DSN=postgresql+psycopg://postgres@127.0.0.1:5432/sai_migrate
-python -m pytest                 # 44 passed，退出码 0
+python -m pytest                 # 45 passed，退出码 0
 ```
 
-- 44 条用例：四条验收各成一组，另有 CRM 桩契约、崩溃续写、并发抢跑、取消勾选、
+- 45 条用例：四条验收各成一组，另有 CRM 桩契约、崩溃续写、并发抢跑、取消勾选、
   撤销后禁止重放、迁移往返、审计列/JSONB/PostgreSQL 16 版本核对；
 - 用例顺序由 `pytest-randomly` 打乱，所以「全绿」不是依赖固定执行顺序；
 - 环境变量缺失时直接报错，不会静默跳过（跳过会让「真跑过 PG」变成空话）。
 
 `python scripts/record_tests.py` 把完整输出、两个库的 `server_version`、退出码写进
-`evidence/tests.txt`。本机最近一次（本轮复跑，PostgreSQL 16.9）：`44 passed, 2 warnings`，
-退出码 0，两个库都是 `PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit`。
+`evidence/tests.txt`。本机最近一次（本轮复跑，PostgreSQL 16.2）：`45 passed, 2 warnings`，
+退出码 0，两个库都是 `PostgreSQL 16.2`（同一主版本，补丁号与本单行为无关）。
 
 ### 持续集成
 
@@ -93,7 +93,7 @@ CI 需要一套托管 runner + PG service，属于集成阶段的决定，本单
 
 | 文件 | 内容 |
 | --- | --- |
-| `tests.txt` | `python -m pytest` 完整输出（44 passed，含 PostgreSQL 16.9 版本与退出码） |
+| `tests.txt` | `python -m pytest` 完整输出（45 passed，含 PostgreSQL 16.2 版本与退出码） |
 | `scenario.json` | 四条验收的请求/响应对照、CRM 桩收单记录、逐项日志 |
 | `migration.log` | PostgreSQL 16 上 `alembic upgrade head` / `downgrade base` 输出与迁移后索引 |
 | `oracle_loop.txt` | 24+16 组随机输入的标准答案复算结果 |
@@ -146,8 +146,11 @@ python scripts/oracle_loop.py --cases 24 --seed 20261206   # 24/24 matched
 ## 四个关键设计
 
 **一、幂等落在数据库，不落在内存。** `sai_writeback_runs.preview_id` 是唯一索引：首次提交插入执行记录，
-重复提交先查记录直接回放 `response`（响应头 `X-Idempotent-Replay: true`）；并发下两个请求同时插入，
-唯一索引把后者挡住：对手还没写完成就返回 409 `WRITEBACK_IN_PROGRESS`，已经完成则按重放返回。
+重复提交先查记录直接回放 `response`（响应头 `X-Idempotent-Replay: true`）；已经完成则按重放返回。
+并发重复提交由执行段上的一把 PostgreSQL advisory lock 挡住：先到的请求持锁跑完，后到的直接
+409 `WRITEBACK_IN_PROGRESS` —— 只靠唯一索引不够，因为「先到者已提交执行记录、正卡在 CRM 调用里」
+这段时间里，后到者会把它当成崩溃续写，把同一组条目再写一遍。锁挂在独立连接上，进程崩溃即释放，
+所以断点续写（进程挂了以后重进同一 `preview_id`）仍然拿得到锁。
 待办另有 `crm_tasks.dedupe_key`（`sai:{preview_id}:{item_key}`）唯一，即使批量接口重发也只会有一条待办。
 
 **二、部分失败不回滚。** 每一项写完立刻落一条日志并 commit，再发下一次 CRM 调用。批量入口在 CRM 侧逐项开
@@ -208,7 +211,7 @@ app/
   services/crm_stub.py   桩实现（SAVEPOINT 逐项提交 + 收单记录）
   services/review.py     ensure_approved / 确认
 alembic/versions/20261206_0001_sai_writeback.py
-tests/                44 条用例，四条验收各成一组
+tests/                45 条用例，四条验收各成一组
 scripts/              seed_demo / smoke_live / collect_evidence / record_tests / oracle_loop
 docker-compose.yml    postgres:16
 ```

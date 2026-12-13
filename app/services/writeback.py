@@ -4,13 +4,16 @@
 每一步都先 commit 再打下一次 CRM 调用，所以：
 - 某项失败时，前面已成功的项已经落库，不会回滚；
 - 进程在中间挂掉，重进同一 preview_id 会从没有成功日志的条目继续（断点续写），
-  已有成功日志的条目不会再写一次。
+  已有成功日志的条目不会再写一次；
+- 同一 preview_id 的执行段套了一层 PostgreSQL advisory lock：并发重复提交直接
+  409 WRITEBACK_IN_PROGRESS，不会把同一组条目再写一遍。
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from datetime import timedelta
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -24,7 +27,7 @@ from app.errors import (
     ValidationFailed,
     WritebackBusy,
 )
-from app.models import SaiMinutesTask, SaiWritebackLog, SaiWritebackRun
+from app.models import SaiMinutesPreview, SaiMinutesTask, SaiWritebackLog, SaiWritebackRun
 from app.services import review
 from app.services.crm_client import CrmCall, CrmWriteClient
 from app.services.preview import get_preview, get_task, normalize_excluded, normalize_items
@@ -182,6 +185,44 @@ def _finalize(session: Session, run: SaiWritebackRun, task: SaiMinutesTask) -> d
     return body
 
 
+LOCK_NAMESPACE = "sai-writeback"
+
+
+@contextmanager
+def preview_execution_lock(session: Session, preview_id: str):
+    """同一 preview_id 的执行互斥（PostgreSQL advisory lock）。
+
+    只有唯一索引挡不住并发：两个请求同时进来，先到的那个先插入执行记录再调 CRM，
+    后到的那个会看到 status=writing 的记录，被当成「上次进程崩了、继续写」，
+    于是把同一组条目再写一遍（多建一条拜访、需求 version 多 bump 一次）。
+    这层锁让后到的请求直接 409 WRITEBACK_IN_PROGRESS；它不碰业务表，也不阻塞读。
+
+    锁挂在一条独立连接上：Session 每次 commit 都会把连接还给连接池，会话级 advisory lock
+    会跟着连接漂走，挂在 Session 上既解不开也容易误伤。进程崩溃时连接断开、锁自动释放，
+    所以「断点续写」仍然拿得到锁。
+    """
+    engine = session.get_bind()
+    conn = engine.connect()
+    params = {"ns": LOCK_NAMESPACE, "key": preview_id}
+    try:
+        acquired = conn.execute(
+            text("select pg_try_advisory_lock(hashtext(:ns), hashtext(:key))"), params
+        ).scalar()
+        if not acquired:
+            raise WritebackBusy("同一预览正在写回中，请稍后重试", detail={"preview_id": preview_id})
+        try:
+            yield
+        finally:
+            try:
+                conn.execute(text("select pg_advisory_unlock(hashtext(:ns), hashtext(:key))"), params)
+                conn.commit()
+            except Exception:
+                # 连接已经坏了：丢掉它，锁随连接关闭一起释放；不要盖住业务异常
+                conn.invalidate()
+    finally:
+        conn.close()
+
+
 def guard_writeback_allowed(run: SaiWritebackRun) -> None:
     """撤销之后同一 preview_id 不能再写回：需重新生成预览。
 
@@ -214,6 +255,30 @@ def execute_writeback(
     excluded = normalize_excluded(excluded_items, items)
     client = client or CrmWriteClient()
 
+    with preview_execution_lock(session, preview.id):
+        return _execute_locked(
+            session,
+            task=task,
+            preview=preview,
+            visit_id=visit_id,
+            items=items,
+            excluded=excluded,
+            actor=actor,
+            client=client,
+        )
+
+
+def _execute_locked(
+    session: Session,
+    *,
+    task: SaiMinutesTask,
+    preview: SaiMinutesPreview,
+    visit_id: str,
+    items: list[dict],
+    excluded: list[str],
+    actor: str,
+    client: CrmWriteClient,
+) -> tuple[dict, bool]:
     run = session.scalar(select(SaiWritebackRun).where(SaiWritebackRun.preview_id == preview.id))
 
     if run is not None:

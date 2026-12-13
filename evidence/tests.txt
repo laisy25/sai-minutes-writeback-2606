@@ -1,29 +1,29 @@
 # 测试证据（PostgreSQL 16 真跑）
-collected_at: 2026-12-13T02:13:29+00:00
+collected_at: 2026-12-13T03:12:27+00:00
 command: C:\Users\36315\AppData\Local\Programs\Python\Python314\python.exe -m pytest
 exit_code: 0
 python: 3.14.0
-behavior_dsn: postgresql+psycopg://postgres@127.0.0.1:55461/sai_behave
-migration_dsn: postgresql+psycopg://postgres@127.0.0.1:55461/sai_migrate
-behavior_server: PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit
-migration_server: PostgreSQL 16.9, compiled by Visual C++ build 1943, 64-bit
+behavior_dsn: postgresql+psycopg://postgres@127.0.0.1:55471/sai_behave
+migration_dsn: postgresql+psycopg://postgres@127.0.0.1:55471/sai_migrate
+behavior_server: PostgreSQL 16.2, compiled by Visual C++ build 1937, 64-bit
+migration_server: PostgreSQL 16.2, compiled by Visual C++ build 1937, 64-bit
 ============================= test session starts =============================
 platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
-Using --randomly-seed=3126717657
-rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\clawhunt-mcp\tmp\review-2606\anon
+Using --randomly-seed=1730736009
+rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\clawhunt-mcp\tmp\review-2606b\repo
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.15.1, hypothesis-6.170.28, locust-2.48.0, asyncio-1.5.0, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
-collected 44 items
+collected 45 items
 
-tests\test_writeback_idempotency.py ...........                          [ 25%]
-tests\test_partial_failure_retry.py ........                             [ 43%]
-tests\test_crm_stub_batch.py ......                                      [ 56%]
-tests\test_migration.py ...                                              [ 63%]
+tests\test_writeback_idempotency.py ............                         [ 26%]
+tests\test_partial_failure_retry.py ........                             [ 44%]
+tests\test_crm_stub_batch.py ......                                      [ 57%]
+tests\test_migration.py ...                                              [ 64%]
 tests\test_undo.py .........                                             [ 84%]
-tests\test_pg_stack.py ...                                               [ 90%]
-tests\test_review_gate.py ....                                           [100%]
+tests\test_review_gate.py ....                                           [ 93%]
+tests\test_pg_stack.py ...                                               [100%]
 
 ============================== warnings summary ===============================
 ..\..\..\..\..\..\..\AppData\Local\Programs\Python\Python314\Lib\site-packages\fastapi\testclient.py:1
@@ -35,4 +35,4 @@ tests\test_review_gate.py ....                                           [100%]
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 44 passed, 2 warnings in 27.90s =======================
+======================= 45 passed, 2 warnings in 25.04s =======================
